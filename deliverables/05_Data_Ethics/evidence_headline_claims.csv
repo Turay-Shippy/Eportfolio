@@ -1,0 +1,10 @@
+Claim,Evidence_File,Key_Figure,Referenced_In
+Review scores are missing for about half of the catalogue,evidence_missingness_by_era.csv; 03_Cleaning_Log.csv,"Critic missing 8,580 of 16,717 (51.3%); User missing 9,127 (54.6%)",Part 2 / SQL Q10
+Missingness is not random — it tracks era,evidence_missingness_by_era.csv,1980-1999: 95.1% missing critic; 2000-2005: 30.0%; 2006-2010: 49.6%; 2011-2016: 54.9%,"SQL Q7, Q10 / Part 5 §2"
+Missingness is not random — it tracks platform family,evidence_missingness_by_family.csv,"Atari 100%, Other/Retro 100%, Sega 94.6%, Nintendo 61.0%, Sony 53.1%, PC 26.6%, Xbox 22.4% missing critic",SQL Q10 / Part 5 §2
+Scored games are larger sellers than unscored games,evidence_scored_vs_unscored.csv,Scored 48.7% of games hold 62.9% of sales; mean 0.689M vs 0.386M; median 0.24M vs 0.12M,Part 4 Finding 3 / Part 5 §3
+Critic score has only a weak positive association with sales,data/project_facts.json (correlations),"Pearson r = 0.245 raw; r = 0.395 on log sales; n = 8,137",SQL Q8 / Dashboard scatter / Part 4
+"Critics and users differ, more so for big sellers",query_outputs/q06_critic_vs_user_reception_by_sales_tier.csv,"r(critic, user) = 0.581; Blockbuster gap +1.30, Niche gap -0.40; mean gap -0.16",SQL Q6 / Part 4 Finding 3
+"User ratings rest on small, self-selected samples",data/project_facts.json (numeric User_Count),"median User_Count = 24 ratings per game; mean 162.2; max 10,665",Part 2 descriptive stats / Part 5 §2
+Regional coverage is uneven — 'Other' regions are a small residual,project_facts.json (regional_share_pct),"NA 49.3%, EU 27.2%, JP 14.5%, Other 8.9% of global units",SQL Q2 / SQL Q5
+No personal data is present in the dataset,01_Problem_Definition/01_Project_Brief.md §6,"16/16 raw columns are product attributes, aggregate sales or aggregate scores; no individual-level identifiers",Part 1 PII check

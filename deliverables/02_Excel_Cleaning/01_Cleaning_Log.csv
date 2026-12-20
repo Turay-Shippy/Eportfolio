@@ -1,0 +1,14 @@
+Step,Issue / Rule,Column(s),Rows Affected,Action Taken / Before -> After
+1,Load source file,All,"16,719 raw records x 16 fields read from Video_Games_Sales_as_at_22_Dec_2016.csv (UTF-8).","Baseline: 16,719 rows"
+2,Trim whitespace,"Name, Publisher, all text",31 cells in 31 rows had leading/trailing spaces.,"Example: "" Fire Emblem Fates"" -> ""Fire Emblem Fates""; ""Square Enix "" -> ""Square Enix"""
+3,Remove unusable records,"Name, Genre",2 rows removed (blank Name AND blank Genre).,"16,719 -> 16,717 rows. Records copied to 'Removed Rows' tab."
+4,Standardize missing token,Year_of_Release,269 rows held the text 'N/A' in a numeric year column.,Converted 'N/A' -> blank (NULL). Rows kept; Year_Flag = 'Year unknown'; excluded from year comparisons.
+5,Standardize missing token,User_Score,2425 rows held the text 'tbd' (to be determined at scrape time).,"Converted 'tbd' -> blank (NULL), NOT zero. 7,590 numeric user scores remain."
+6,Normalize categorical missing values,"Publisher, Developer, Rating",Publisher 'N/A' 54 rows; Developer blank 6621 rows; Rating blank 6767 rows.,"Replaced with explicit labels: 'Unknown Publisher', 'Unknown Developer', 'Unrated' so category joins keep every game."
+7,Enforce data types,"Year_of_Release, sales, scores, counts","All 16,717 rows",Year -> integer; Sales -> 2-decimal number (millions); Critic_Score / Critic_Count / User_Count -> integer; User_Score -> 1-decimal number (0-10 scale).
+8,Duplicate check,All columns / Name+Platform+Year,"0 exact duplicate rows. 1 potential duplicate group (2 rows) after removals: Madden NFL 13 (PS3, 2012).",Exact duplicates: none. The Madden pair has different sales (2.56 vs 0.01) so both are retained and flagged 'Review: same title/platform/year'. Same-title different-year games (e.g. Need for Speed: Most Wanted 2005 vs 2012) are distinct titles.
+9,Cross-field consistency check,Global_Sales vs NA+EU+JP+Other,8 rows differ by 0.02 (rounding of regional components).,Flagged 'Check: sum differs' in Sales_Check; published Global_Sales retained unchanged.
+10,Domain / range validation,"Sales, Critic_Score, User_Score",0 negative sales; Critic_Score 13-98 (within 0-100); User_Score 0.0-9.7 (within 0-10).,"All values in range. One User_Score = 0.0 (My Little Pony: Pinkie Pie's Party, DS) kept as an extreme but valid rating."
+11,Release-year anomaly flag,Year_of_Release,"4 rows dated after the dataset cutoff (22 Dec 2016): 3 x 2017, 1 x 2020.",Flagged 'After 2016 cutoff' in Year_Flag; retained but excluded from year-trend analysis (valid range 1980-2016).
+12,Add calculated columns,"T, U, V, W, X, Y + D, F",8 formula-driven columns added (see 'Calculated Columns' tab).,"Dynamic formulas using IF, XLOOKUP, DATEDIF, TEXT, DATE, ROUND, ABS, SUM."
+13,Add surrogate key & audit flags,"Game_ID, Duplicate_Flag, Year_Flag","16,717 rows","Game_ID G00001-G16717 is the primary key used by the SQL database (Part 3). Final shape: 16,717 rows x 27 columns."

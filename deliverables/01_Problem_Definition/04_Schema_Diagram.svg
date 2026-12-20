@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 830" width="1240" height="830" font-family="Inter,Segoe UI,Arial,sans-serif">
+<defs><filter id="shadow" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#0f2e54" flood-opacity="0.08"/></filter><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect width="1240" height="830" fill="#f4f7fb"/>
+<text x="40" y="42" font-size="23" font-weight="700" fill="#111a2b" letter-spacing="-0.3">Relational Schema &mdash; video_games.db (SQLite)</text>
+<text x="40" y="64" font-size="12.5" fill="#64748b">ITT117 Final Project &middot; Part 1 schema diagram (implemented in Part 3) &middot; 6 related tables, surrogate primary key game_id, 5 foreign keys, 0 orphan rows.</text>
+<rect x="956.0" y="28.0" width="20.4" height="15" rx="3.5" fill="#fef3c7"/><text x="966.2" y="39.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#92400e">PK</text>
+<text x="988" y="39.5" font-size="10.5" fill="#475569">Primary key</text>
+<rect x="1060.0" y="28.0" width="20.4" height="15" rx="3.5" fill="#ccfbf1"/><text x="1070.2" y="39.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#115e59">FK</text>
+<text x="1092" y="39.5" font-size="10.5" fill="#475569">Foreign key</text>
+<line x1="956" y1="56" x2="994" y2="56" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="1002" y="59.5" font-size="10" fill="#64748b">many rows point to one parent row</text>
+<rect x="40" y="105" width="265" height="156" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+<path d="M50,105 H295 Q305,105 305,115 V139 H40 V115 Q40,105 50,105 Z" fill="#0f2e54"/>
+<text x="54" y="127" font-size="13.5" font-weight="700" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#ffffff">platforms</text>
+<text x="293" y="126.5" text-anchor="end" font-size="10" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#9cc1e6">31 rows</text>
+<text x="54" y="160" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">platform_id</text>
+<text x="293" y="160" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">INTEGER</text>
+<rect x="137.9" y="150.0" width="20.4" height="15" rx="3.5" fill="#fef3c7"/><text x="148.1" y="161.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#92400e">PK</text>
+<rect x="41" y="171" width="263" height="32" fill="#f8fafc"/>
+<text x="54" y="192" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">platform_name</text>
+<text x="293" y="192" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">TEXT</text>
+<rect x="151.7" y="182.0" width="20.4" height="15" rx="3.5" fill="#e0e7ff"/><text x="161.9" y="193.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#3730a3">UQ</text>
+<text x="54" y="224" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">platform_family</text>
+<text x="293" y="224" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">TEXT</text>
+<text x="54" y="252" font-size="9.5" font-style="italic" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#64748b">7 families: Sony PlayStation, Nintendo, ...</text>
+<rect x="40" y="280" width="265" height="98" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+<path d="M50,280 H295 Q305,280 305,290 V314 H40 V290 Q40,280 50,280 Z" fill="#0f2e54"/>
+<text x="54" y="302" font-size="13.5" font-weight="700" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#ffffff">genres</text>
+<text x="293" y="301.5" text-anchor="end" font-size="10" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#9cc1e6">12 rows</text>
+<text x="54" y="335" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">genre_id</text>
+<text x="293" y="335" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">INTEGER</text>
+<rect x="117.2" y="325.0" width="20.4" height="15" rx="3.5" fill="#fef3c7"/><text x="127.4" y="336.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#92400e">PK</text>
+<rect x="41" y="346" width="263" height="32" fill="#f8fafc"/>
+<text x="54" y="367" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">genre_name</text>
+<text x="293" y="367" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">TEXT</text>
+<rect x="131.0" y="357.0" width="20.4" height="15" rx="3.5" fill="#e0e7ff"/><text x="141.2" y="368.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#3730a3">UQ</text>
+<rect x="40" y="420" width="265" height="124" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+<path d="M50,420 H295 Q305,420 305,430 V454 H40 V430 Q40,420 50,420 Z" fill="#0f2e54"/>
+<text x="54" y="442" font-size="13.5" font-weight="700" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#ffffff">publishers</text>
+<text x="293" y="441.5" text-anchor="end" font-size="10" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#9cc1e6">581 rows</text>
+<text x="54" y="475" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">publisher_id</text>
+<text x="293" y="475" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">INTEGER</text>
+<rect x="144.8" y="465.0" width="20.4" height="15" rx="3.5" fill="#fef3c7"/><text x="155.0" y="476.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#92400e">PK</text>
+<rect x="41" y="486" width="263" height="32" fill="#f8fafc"/>
+<text x="54" y="507" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">publisher_name</text>
+<text x="293" y="507" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">TEXT</text>
+<rect x="158.6" y="497.0" width="20.4" height="15" rx="3.5" fill="#e0e7ff"/><text x="168.8" y="508.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#3730a3">UQ</text>
+<text x="54" y="535" font-size="9.5" font-style="italic" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#64748b">580 named + 'Unknown Publisher'</text>
+<rect x="470" y="105" width="350" height="380" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+<path d="M480,105 H810 Q820,105 820,115 V139 H470 V115 Q470,105 480,105 Z" fill="#0f2e54"/>
+<text x="484" y="127" font-size="13.5" font-weight="700" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#ffffff">games</text>
+<text x="808" y="126.5" text-anchor="end" font-size="10" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#9cc1e6">16,717 rows</text>
+<text x="484" y="160" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">game_id</text>
+<text x="808" y="160" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">TEXT</text>
+<rect x="540.3" y="150.0" width="20.4" height="15" rx="3.5" fill="#fef3c7"/><text x="550.5" y="161.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#92400e">PK</text>
+<rect x="471" y="171" width="348" height="32" fill="#f8fafc"/>
+<text x="484" y="192" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">name</text>
+<text x="808" y="192" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">TEXT</text>
+<text x="484" y="224" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">platform_id</text>
+<text x="808" y="224" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">INTEGER</text>
+<rect x="567.9" y="214.0" width="20.4" height="15" rx="3.5" fill="#ccfbf1"/><text x="578.1" y="225.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#115e59">FK</text>
+<rect x="471" y="235" width="348" height="32" fill="#f8fafc"/>
+<text x="484" y="256" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">genre_id</text>
+<text x="808" y="256" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">INTEGER</text>
+<rect x="547.2" y="246.0" width="20.4" height="15" rx="3.5" fill="#ccfbf1"/><text x="557.4" y="257.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#115e59">FK</text>
+<text x="484" y="288" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">publisher_id</text>
+<text x="808" y="288" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">INTEGER</text>
+<rect x="574.8" y="278.0" width="20.4" height="15" rx="3.5" fill="#ccfbf1"/><text x="585.0" y="289.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#115e59">FK</text>
+<rect x="471" y="299" width="348" height="32" fill="#f8fafc"/>
+<text x="484" y="320" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">developer</text>
+<text x="808" y="320" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">TEXT</text>
+<text x="484" y="352" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">year_of_release</text>
+<text x="808" y="352" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">INTEGER</text>
+<rect x="595.5" y="342.0" width="32.8" height="15" rx="3.5" fill="#f1f5f9"/><text x="611.9" y="353.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#64748b">NULL</text>
+<rect x="471" y="363" width="348" height="32" fill="#f8fafc"/>
+<text x="484" y="384" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">rating</text>
+<text x="808" y="384" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">TEXT</text>
+<text x="484" y="416" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">sales_tier</text>
+<text x="808" y="416" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">TEXT</text>
+<rect x="471" y="427" width="348" height="32" fill="#f8fafc"/>
+<text x="484" y="448" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">review_status</text>
+<text x="808" y="448" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">TEXT</text>
+<text x="484" y="476" font-size="9.5" font-style="italic" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#64748b">one row per game release (G00001 - G16717)</text>
+<rect x="955" y="105" width="250" height="252" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+<path d="M965,105 H1195 Q1205,105 1205,115 V139 H955 V115 Q955,105 965,105 Z" fill="#0f2e54"/>
+<text x="969" y="127" font-size="13.5" font-weight="700" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#ffffff">sales</text>
+<text x="1193" y="126.5" text-anchor="end" font-size="10" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#9cc1e6">16,717 rows</text>
+<text x="969" y="160" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">game_id</text>
+<text x="1193" y="160" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">TEXT</text>
+<rect x="1025.3" y="150.0" width="20.4" height="15" rx="3.5" fill="#fef3c7"/><text x="1035.5" y="161.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#92400e">PK</text>
+<rect x="1050.7" y="150.0" width="20.4" height="15" rx="3.5" fill="#ccfbf1"/><text x="1060.9" y="161.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#115e59">FK</text>
+<rect x="956" y="171" width="248" height="32" fill="#f8fafc"/>
+<text x="969" y="192" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">na_sales</text>
+<text x="1193" y="192" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">REAL</text>
+<text x="969" y="224" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">eu_sales</text>
+<text x="1193" y="224" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">REAL</text>
+<rect x="956" y="235" width="248" height="32" fill="#f8fafc"/>
+<text x="969" y="256" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">jp_sales</text>
+<text x="1193" y="256" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">REAL</text>
+<text x="969" y="288" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">other_sales</text>
+<text x="1193" y="288" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">REAL</text>
+<rect x="956" y="299" width="248" height="32" fill="#f8fafc"/>
+<text x="969" y="320" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">global_sales</text>
+<text x="1193" y="320" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">REAL</text>
+<text x="969" y="348" font-size="9.5" font-style="italic" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#64748b">millions of units, CHECK &gt;= 0</text>
+<rect x="955" y="440" width="250" height="220" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#shadow)"/>
+<path d="M965,440 H1195 Q1205,440 1205,450 V474 H955 V450 Q955,440 965,440 Z" fill="#0f2e54"/>
+<text x="969" y="462" font-size="13.5" font-weight="700" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#ffffff">reviews</text>
+<text x="1193" y="461.5" text-anchor="end" font-size="10" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#9cc1e6">16,717 rows</text>
+<text x="969" y="495" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">game_id</text>
+<text x="1193" y="495" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">TEXT</text>
+<rect x="1025.3" y="485.0" width="20.4" height="15" rx="3.5" fill="#fef3c7"/><text x="1035.5" y="496.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#92400e">PK</text>
+<rect x="1050.7" y="485.0" width="20.4" height="15" rx="3.5" fill="#ccfbf1"/><text x="1060.9" y="496.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#115e59">FK</text>
+<rect x="956" y="506" width="248" height="32" fill="#f8fafc"/>
+<text x="969" y="527" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">critic_score</text>
+<text x="1193" y="527" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">INTEGER</text>
+<rect x="1059.8" y="517.0" width="32.8" height="15" rx="3.5" fill="#f1f5f9"/><text x="1076.2" y="528.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#64748b">NULL</text>
+<text x="969" y="559" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">critic_count</text>
+<text x="1193" y="559" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">INTEGER</text>
+<rect x="956" y="570" width="248" height="32" fill="#f8fafc"/>
+<text x="969" y="591" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">user_score</text>
+<text x="1193" y="591" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">REAL</text>
+<rect x="1046.0" y="581.0" width="32.8" height="15" rx="3.5" fill="#f1f5f9"/><text x="1062.4" y="592.5" text-anchor="middle" font-size="8.5" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#64748b">NULL</text>
+<text x="969" y="623" font-size="11.5" font-weight="600" font-family="Consolas,Menlo,monospace" fill="#111a2b">user_count</text>
+<text x="1193" y="623" text-anchor="end" font-size="9.5" font-family="Consolas,Menlo,monospace" fill="#64748b">INTEGER</text>
+<text x="969" y="651" font-size="9.5" font-style="italic" font-family="Inter,Segoe UI,Arial,sans-serif" fill="#64748b">scores NULL when genuinely missing</text>
+<path d="M305,172 H372 V219 H470" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/><circle cx="312" cy="172" r="3.2" fill="#64748b"/><rect x="321" y="176" width="34" height="20" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="338" y="189.5" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ASCII,Consolas,monospace" fill="#475569">N:1</text>
+<path d="M305,320 H392 V251 H470" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/><circle cx="312" cy="320" r="3.2" fill="#64748b"/><rect x="329" y="290" width="34" height="20" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="346" y="303.5" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ASCII,Consolas,monospace" fill="#475569">N:1</text>
+<path d="M305,452 H354 V283 H470" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/><circle cx="312" cy="452" r="3.2" fill="#64748b"/><rect x="313" y="398" width="34" height="20" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="330" y="411.5" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ASCII,Consolas,monospace" fill="#475569">N:1</text>
+<line x1="820" y1="155" x2="955" y2="155" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="827" cy="155" r="3.2" fill="#64748b"/><rect x="869" y="145" width="34" height="20" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="886" y="158.5" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ASCII,Consolas,monospace" fill="#475569">1:1</text>
+<line x1="820" y1="490" x2="955" y2="490" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="827" cy="490" r="3.2" fill="#64748b"/><rect x="869" y="480" width="34" height="20" rx="10" fill="#ffffff" stroke="#cbd5e1"/><text x="886" y="493.5" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ASCII,Consolas,monospace" fill="#475569">1:1</text>
+<rect x="40" y="685" width="505" height="132" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="58" y="710" font-size="12.5" font-weight="700" fill="#0f2e54">Why a surrogate key?</text>
+<text x="58" y="730.0" font-size="10.5" fill="#475569">The natural key (Name + Platform + Year_of_Release) is not unique:</text>
+<text x="58" y="745.5" font-size="10.5" fill="#475569">Madden NFL 13 (PS3, 2012) appears twice with different sales records</text>
+<text x="58" y="761.0" font-size="10.5" fill="#475569">(2.56M and 0.01M), and 269 rows have no release year at all.</text>
+<text x="58" y="776.5" font-size="10.5" fill="#475569">Part 2 therefore adds Game_ID (G00001-G16717) as a single-column key;</text>
+<text x="58" y="792.0" font-size="10.5" fill="#475569">every fact table joins on it and foreign keys are enforced by SQLite.</text>
+<rect x="560" y="685" width="645" height="132" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="578" y="710" font-size="12.5" font-weight="700" fill="#0f2e54">Normalisation &amp; integrity</text>
+<text x="578" y="730.0" font-size="10.5" fill="#475569">3NF design: three dimension tables (platforms, genres, publishers) + one entity table (games)</text>
+<text x="578" y="745.5" font-size="10.5" fill="#475569">+ two 1:1 fact tables (sales, reviews). No repeating groups; every non-key column depends on its own key.</text>
+<text x="578" y="761.0" font-size="10.5" fill="#475569">Indexes on games(platform_id, genre_id, publisher_id, year_of_release) and platforms(platform_family).</text>
+<text x="578" y="776.5" font-size="10.5" fill="#475569">Validation queries: PRAGMA foreign_key_check returned 0 violations; all 16,717 games have 1 sales row and 1 reviews row.</text>
+<text x="578" y="792.0" font-size="10.5" fill="#475569">Convenience view vw_game_profile flattens all six tables for ad-hoc SELECTs.</text>
+</svg>

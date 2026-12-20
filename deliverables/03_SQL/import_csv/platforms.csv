@@ -1,0 +1,32 @@
+platform_id,platform_name,platform_family
+1,Wii,Nintendo
+2,NES,Nintendo
+3,GB,Nintendo
+4,DS,Nintendo
+5,X360,Microsoft Xbox
+6,PS3,Sony PlayStation
+7,PS2,Sony PlayStation
+8,SNES,Nintendo
+9,GBA,Nintendo
+10,PS4,Sony PlayStation
+11,3DS,Nintendo
+12,N64,Nintendo
+13,PS,Sony PlayStation
+14,XB,Microsoft Xbox
+15,PC,PC
+16,2600,Atari
+17,PSP,Sony PlayStation
+18,XOne,Microsoft Xbox
+19,WiiU,Nintendo
+20,GC,Nintendo
+21,GEN,Sega
+22,DC,Sega
+23,PSV,Sony PlayStation
+24,SAT,Sega
+25,SCD,Sega
+26,WS,Other / Retro
+27,NG,Other / Retro
+28,TG16,Other / Retro
+29,3DO,Other / Retro
+30,GG,Sega
+31,PCFX,Other / Retro

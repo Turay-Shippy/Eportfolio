@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 600" width="1000" height="600" font-family="Inter,Segoe UI,Arial,sans-serif">
+<rect width="1000" height="600" fill="#ffffff"/>
+<text x="32" y="42" font-size="22" font-weight="700" fill="#111a2b">Global Sales by Genre, 1980&#8211;2016</text>
+<text x="32" y="66" font-size="12.5" fill="#64748b">Total worldwide retail sales in millions of units &#183; 16,717 cleaned game releases</text>
+<text x="138" y="116.25" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">Action</text>
+<rect x="150" y="99.8" width="740" height="24.0" rx="4" fill="#f1f5f9"/>
+<rect x="150" y="99.8" width="740.0" height="24.0" rx="4" fill="#0f2e54"/>
+<text x="899.0" y="116.25" font-size="12" font-weight="700" fill="#0f2e54">1,745.3M</text>
+<text x="958.0" y="116.25" font-size="10.5" fill="#94a3b8">(19.6%)</text>
+<text x="138" y="155.75" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">Sports</text>
+<rect x="150" y="139.2" width="740" height="24.0" rx="4" fill="#f1f5f9"/>
+<rect x="150" y="139.2" width="564.8" height="24.0" rx="4" fill="#143d6e"/>
+<text x="723.8" y="155.75" font-size="12" font-weight="700" fill="#0f2e54">1,332.0M</text>
+<text x="782.8" y="155.75" font-size="10.5" fill="#94a3b8">(14.9%)</text>
+<text x="138" y="195.25" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">Shooter</text>
+<rect x="150" y="178.8" width="740" height="24.0" rx="4" fill="#f1f5f9"/>
+<rect x="150" y="178.8" width="446.4" height="24.0" rx="4" fill="#1a4f8c"/>
+<text x="605.4" y="195.25" font-size="12" font-weight="700" fill="#0f2e54">1,052.9M</text>
+<text x="664.4" y="195.25" font-size="10.5" fill="#94a3b8">(11.8%)</text>
+<text x="138" y="234.75" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">Role-Playing</text>
+<rect x="150" y="218.2" width="740" height="24.0" rx="4" fill="#f1f5f9"/>
+<rect x="150" y="218.2" width="396.2" height="24.0" rx="4" fill="#225fa6"/>
+<text x="555.2" y="234.75" font-size="12" font-weight="700" fill="#0f2e54">934.4M</text>
+<text x="614.2" y="234.75" font-size="10.5" fill="#94a3b8">(10.5%)</text>
+<text x="138" y="274.25" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">Platform</text>
+<rect x="150" y="257.8" width="740" height="24.0" rx="4" fill="#f1f5f9"/>
+<rect x="150" y="257.8" width="351.1" height="24.0" rx="4" fill="#2f7ac4"/>
+<text x="510.1" y="274.25" font-size="12" font-weight="700" fill="#0f2e54">828.1M</text>
+<text x="569.1" y="274.25" font-size="10.5" fill="#94a3b8">(9.3%)</text>
+<text x="138" y="313.75" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">Misc</text>
+<rect x="150" y="297.2" width="740" height="24.0" rx="4" fill="#f1f5f9"/>
+<rect x="150" y="297.2" width="340.6" height="24.0" rx="4" fill="#4b90d1"/>
+<text x="499.6" y="313.75" font-size="12" font-weight="700" fill="#0f2e54">803.2M</text>
+<text x="558.6" y="313.75" font-size="10.5" fill="#94a3b8">(9.0%)</text>
+<text x="138" y="353.25" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">Racing</text>
+<rect x="150" y="336.8" width="740" height="24.0" rx="4" fill="#f1f5f9"/>
+<rect x="150" y="336.8" width="309.1" height="24.0" rx="4" fill="#69a7dd"/>
+<text x="468.1" y="353.25" font-size="12" font-weight="700" fill="#0f2e54">728.9M</text>
+<text x="527.1" y="353.25" font-size="10.5" fill="#94a3b8">(8.2%)</text>
+<text x="138" y="392.75" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">Fighting</text>
+<rect x="150" y="376.2" width="740" height="24.0" rx="4" fill="#f1f5f9"/>
+<rect x="150" y="376.2" width="189.7" height="24.0" rx="4" fill="#86bce7"/>
+<text x="348.7" y="392.75" font-size="12" font-weight="700" fill="#0f2e54">447.5M</text>
+<text x="407.7" y="392.75" font-size="10.5" fill="#94a3b8">(5.0%)</text>
+<text x="138" y="432.25" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">Simulation</text>
+<rect x="150" y="415.8" width="740" height="24.0" rx="4" fill="#f1f5f9"/>
+<rect x="150" y="415.8" width="165.5" height="24.0" rx="4" fill="#a2cff0"/>
+<text x="324.5" y="432.25" font-size="12" font-weight="700" fill="#0f2e54">390.4M</text>
+<text x="383.5" y="432.25" font-size="10.5" fill="#94a3b8">(4.4%)</text>
+<text x="138" y="471.75" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">Puzzle</text>
+<rect x="150" y="455.2" width="740" height="24.0" rx="4" fill="#f1f5f9"/>
+<rect x="150" y="455.2" width="103.0" height="24.0" rx="4" fill="#b9daf3"/>
+<text x="262.0" y="471.75" font-size="12" font-weight="700" fill="#0f2e54">243.0M</text>
+<text x="321.0" y="471.75" font-size="10.5" fill="#94a3b8">(2.7%)</text>
+<text x="138" y="511.25" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">Adventure</text>
+<rect x="150" y="494.8" width="740" height="24.0" rx="4" fill="#f1f5f9"/>
+<rect x="150" y="494.8" width="100.8" height="24.0" rx="4" fill="#cbe4f6"/>
+<text x="259.8" y="511.25" font-size="12" font-weight="700" fill="#0f2e54">237.7M</text>
+<text x="318.8" y="511.25" font-size="10.5" fill="#94a3b8">(2.7%)</text>
+<text x="138" y="550.75" text-anchor="end" font-size="12.5" font-weight="600" fill="#334155">Strategy</text>
+<rect x="150" y="534.2" width="740" height="24.0" rx="4" fill="#f1f5f9"/>
+<rect x="150" y="534.2" width="74.0" height="24.0" rx="4" fill="#d9ecf9"/>
+<text x="233.0" y="550.75" font-size="12" font-weight="700" fill="#0f2e54">174.5M</text>
+<text x="292.0" y="550.75" font-size="10.5" fill="#94a3b8">(2.0%)</text>
+<text x="32" y="588" font-size="10.5" fill="#94a3b8">Source: Video Game Sales with Ratings (Kaggle / VGChartz) &#183; cleaned in Part 2 &#183; totals are right-skewed, see Outliers tab</text>
+</svg>

@@ -1,0 +1,15 @@
+platform_family,genre_rank,genre_name,total_sales_m,games
+Atari,1,Action,29.3,61
+Atari,2,Shooter,26.5,24
+Microsoft Xbox,1,Shooter,400.9,373
+Microsoft Xbox,2,Action,326.3,563
+Nintendo,1,Platform,578.3,512
+Nintendo,2,Action,474.5,1166
+Other / Retro,1,Fighting,1.4,11
+Other / Retro,2,Role-Playing,1.3,5
+PC,1,Simulation,52.6,120
+PC,2,Role-Playing,47.7,104
+Sega,1,Platform,20.3,16
+Sega,2,Fighting,16.3,48
+Sony PlayStation,1,Action,878.7,1401
+Sony PlayStation,2,Sports,629.5,1039

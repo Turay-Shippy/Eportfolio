@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="Inter,Segoe UI,Arial,sans-serif">
+<rect width="1000" height="560" fill="#ffffff"/>
+<text x="32" y="42" font-size="22" font-weight="700" fill="#111a2b">Global Sales by Release Year, 1980&#8211;2016</text>
+<text x="32" y="66" font-size="12.5" fill="#64748b">Total worldwide retail sales in millions of units &#183; 4 records dated after the 2016 snapshot excluded</text>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2f7ac4" stop-opacity="0.30"/><stop offset="100%" stop-color="#2f7ac4" stop-opacity="0.02"/></linearGradient></defs>
+<line x1="66" x2="966" y1="512.0" y2="512.0" stroke="#e8eef5" stroke-width="1"/>
+<text x="56" y="516.0" text-anchor="end" font-size="11" fill="#94a3b8">0</text>
+<line x1="66" x2="966" y1="428.8" y2="428.8" stroke="#e8eef5" stroke-width="1"/>
+<text x="56" y="432.8" text-anchor="end" font-size="11" fill="#94a3b8">150</text>
+<line x1="66" x2="966" y1="345.6" y2="345.6" stroke="#e8eef5" stroke-width="1"/>
+<text x="56" y="349.6" text-anchor="end" font-size="11" fill="#94a3b8">300</text>
+<line x1="66" x2="966" y1="262.4" y2="262.4" stroke="#e8eef5" stroke-width="1"/>
+<text x="56" y="266.4" text-anchor="end" font-size="11" fill="#94a3b8">450</text>
+<line x1="66" x2="966" y1="179.2" y2="179.2" stroke="#e8eef5" stroke-width="1"/>
+<text x="56" y="183.2" text-anchor="end" font-size="11" fill="#94a3b8">600</text>
+<line x1="66" x2="966" y1="96.0" y2="96.0" stroke="#e8eef5" stroke-width="1"/>
+<text x="56" y="100.0" text-anchor="end" font-size="11" fill="#94a3b8">750</text>
+<path d="M66.0,505.7 L91.0,492.1 L116.0,496.0 L141.0,502.7 L166.0,484.0 L191.0,482.1 L216.0,491.4 L241.0,500.0 L266.0,485.8 L291.0,471.2 L316.0,484.6 L341.0,494.1 L366.0,469.7 L391.0,486.5 L416.0,468.1 L441.0,463.1 L466.0,401.6 L491.0,400.5 L516.0,369.8 L541.0,372.6 L566.0,400.2 L591.0,328.1 L616.0,292.6 L641.0,313.5 L666.0,279.6 L691.0,257.8 L716.0,224.6 L741.0,176.2 L766.0,139.4 L791.0,146.5 L816.0,184.4 L841.0,230.3 L866.0,314.6 L891.0,311.7 L916.0,328.1 L941.0,363.3 L966.0,439.8 L966.0,512 L66.0,512 Z" fill="url(#g)"/>
+<path d="M66.0,505.7 L91.0,492.1 L116.0,496.0 L141.0,502.7 L166.0,484.0 L191.0,482.1 L216.0,491.4 L241.0,500.0 L266.0,485.8 L291.0,471.2 L316.0,484.6 L341.0,494.1 L366.0,469.7 L391.0,486.5 L416.0,468.1 L441.0,463.1 L466.0,401.6 L491.0,400.5 L516.0,369.8 L541.0,372.6 L566.0,400.2 L591.0,328.1 L616.0,292.6 L641.0,313.5 L666.0,279.6 L691.0,257.8 L716.0,224.6 L741.0,176.2 L766.0,139.4 L791.0,146.5 L816.0,184.4 L841.0,230.3 L866.0,314.6 L891.0,311.7 L916.0,328.1 L941.0,363.3 L966.0,439.8" fill="none" stroke="#1a4f8c" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="66.0" cy="505.7" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<text x="66.0" y="532" text-anchor="middle" font-size="11" fill="#94a3b8">1980</text>
+<circle cx="91.0" cy="492.1" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="116.0" cy="496.0" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="141.0" cy="502.7" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="166.0" cy="484.0" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<text x="166.0" y="532" text-anchor="middle" font-size="11" fill="#94a3b8">1984</text>
+<circle cx="191.0" cy="482.1" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="216.0" cy="491.4" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="241.0" cy="500.0" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="266.0" cy="485.8" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<text x="266.0" y="532" text-anchor="middle" font-size="11" fill="#94a3b8">1988</text>
+<circle cx="291.0" cy="471.2" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="316.0" cy="484.6" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="341.0" cy="494.1" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="366.0" cy="469.7" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<text x="366.0" y="532" text-anchor="middle" font-size="11" fill="#94a3b8">1992</text>
+<circle cx="391.0" cy="486.5" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="416.0" cy="468.1" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="441.0" cy="463.1" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="466.0" cy="401.6" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<text x="466.0" y="532" text-anchor="middle" font-size="11" fill="#94a3b8">1996</text>
+<circle cx="491.0" cy="400.5" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="516.0" cy="369.8" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="541.0" cy="372.6" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="566.0" cy="400.2" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<text x="566.0" y="532" text-anchor="middle" font-size="11" fill="#94a3b8">2000</text>
+<circle cx="591.0" cy="328.1" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="616.0" cy="292.6" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="641.0" cy="313.5" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="666.0" cy="279.6" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<text x="666.0" y="532" text-anchor="middle" font-size="11" fill="#94a3b8">2004</text>
+<circle cx="691.0" cy="257.8" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="716.0" cy="224.6" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="741.0" cy="176.2" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="766.0" cy="139.4" r="5" fill="#e9a23b" stroke="#b97a14" stroke-width="1.8"/>
+<text x="766.0" y="532" text-anchor="middle" font-size="11" fill="#94a3b8">2008</text>
+<circle cx="791.0" cy="146.5" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="816.0" cy="184.4" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="841.0" cy="230.3" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="866.0" cy="314.6" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<text x="866.0" y="532" text-anchor="middle" font-size="11" fill="#94a3b8">2012</text>
+<circle cx="891.0" cy="311.7" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="916.0" cy="328.1" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="941.0" cy="363.3" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<circle cx="966.0" cy="439.8" r="2.8" fill="#ffffff" stroke="#1a4f8c" stroke-width="1.8"/>
+<text x="966.0" y="532" text-anchor="middle" font-size="11" fill="#94a3b8">2016</text>
+<text x="766.0" y="123.4" text-anchor="middle" font-size="12" font-weight="700" fill="#0f2e54">2008 peak: 671.8M</text>
+<text x="766.0" y="107.4" text-anchor="middle" font-size="10.5" fill="#64748b">1,427 titles released that year</text>
+<text x="958.0" y="469.8" text-anchor="end" font-size="11.5" font-weight="700" fill="#0f2e54">2016: 130.1M</text>
+<line x1="66" x2="966" y1="512" y2="512" stroke="#cbd5e1" stroke-width="1"/>
+<text x="32" y="550" font-size="10.5" fill="#94a3b8">Source: Video Game Sales with Ratings (Kaggle / VGChartz) &#183; cleaned in Part 2 &#183; retail only: digital storefront sales are not captured</text>
+</svg>

@@ -1,0 +1,1080 @@
+{
+ "counts": {
+  "raw_rows": 16719,
+  "clean_rows": 16717,
+  "removed_rows": 2,
+  "trimmed_cells": 31,
+  "trimmed_rows": 31,
+  "exact_duplicates": 0,
+  "potential_dupe_groups": 1,
+  "potential_dupe_rows": 2,
+  "platforms": 31,
+  "platform_families": 7,
+  "genres": 12,
+  "publishers_named": 580,
+  "publishers_total": 581,
+  "developers_named": 1696
+ },
+ "missing": {
+  "critic_score": {
+   "n": 8580,
+   "pct": 51.3
+  },
+  "critic_count": {
+   "n": 8580,
+   "pct": 51.3
+  },
+  "user_score": {
+   "n": 9127,
+   "pct": 54.6
+  },
+  "user_count": {
+   "n": 9127,
+   "pct": 54.6
+  },
+  "developer": {
+   "n": 6621,
+   "pct": 39.6
+  },
+  "publisher": {
+   "n": 54,
+   "pct": 0.3
+  },
+  "rating": {
+   "n": 6767,
+   "pct": 40.5
+  },
+  "year": {
+   "n": 269,
+   "pct": 1.6
+  },
+  "post_cutoff": 4
+ },
+ "sentinels": {
+  "year_na": 269,
+  "user_tbd": 2425
+ },
+ "scored": {
+  "critic_scored": 8137,
+  "user_scored": 7590,
+  "both_scored": 7017
+ },
+ "sales_totals": {
+  "NA_Sales": 4400.84,
+  "EU_Sales": 2424.14,
+  "JP_Sales": 1297.4,
+  "Other_Sales": 791.26,
+  "Global_Sales": 8917.88
+ },
+ "regional_share_pct": {
+  "NA": 49.3,
+  "EU": 27.2,
+  "JP": 14.5,
+  "Other": 8.9
+ },
+ "numeric": {
+  "NA_Sales": {
+   "n": 16717,
+   "missing": 0,
+   "mean": 0.263,
+   "median": 0.08,
+   "sd": 0.813,
+   "min": 0.0,
+   "q1": 0.0,
+   "q3": 0.24,
+   "max": 41.36,
+   "iqr": 0.24,
+   "skew": 18.779
+  },
+  "EU_Sales": {
+   "n": 16717,
+   "missing": 0,
+   "mean": 0.145,
+   "median": 0.02,
+   "sd": 0.503,
+   "min": 0.0,
+   "q1": 0.0,
+   "q3": 0.11,
+   "max": 28.96,
+   "iqr": 0.11,
+   "skew": 18.853
+  },
+  "JP_Sales": {
+   "n": 16717,
+   "missing": 0,
+   "mean": 0.078,
+   "median": 0.0,
+   "sd": 0.309,
+   "min": 0.0,
+   "q1": 0.0,
+   "q3": 0.04,
+   "max": 10.22,
+   "iqr": 0.04,
+   "skew": 11.208
+  },
+  "Other_Sales": {
+   "n": 16717,
+   "missing": 0,
+   "mean": 0.047,
+   "median": 0.01,
+   "sd": 0.187,
+   "min": 0.0,
+   "q1": 0.0,
+   "q3": 0.03,
+   "max": 10.57,
+   "iqr": 0.03,
+   "skew": 24.585
+  },
+  "Global_Sales": {
+   "n": 16717,
+   "missing": 0,
+   "mean": 0.533,
+   "median": 0.17,
+   "sd": 1.548,
+   "min": 0.01,
+   "q1": 0.06,
+   "q3": 0.47,
+   "max": 82.53,
+   "iqr": 0.41,
+   "skew": 17.379
+  },
+  "Critic_Score": {
+   "n": 8137,
+   "missing": 8580,
+   "mean": 68.968,
+   "median": 71.0,
+   "sd": 13.938,
+   "min": 13,
+   "q1": 60.0,
+   "q3": 79.0,
+   "max": 98,
+   "iqr": 19.0,
+   "skew": -0.614
+  },
+  "Critic_Count": {
+   "n": 8137,
+   "missing": 8580,
+   "mean": 26.361,
+   "median": 21.0,
+   "sd": 18.98,
+   "min": 3,
+   "q1": 12.0,
+   "q3": 36.0,
+   "max": 113,
+   "iqr": 24.0,
+   "skew": 1.155
+  },
+  "User_Score": {
+   "n": 7590,
+   "missing": 9127,
+   "mean": 7.125,
+   "median": 7.5,
+   "sd": 1.5,
+   "min": 0.0,
+   "q1": 6.4,
+   "q3": 8.2,
+   "max": 9.7,
+   "iqr": 1.8,
+   "skew": -1.255
+  },
+  "User_Count": {
+   "n": 7590,
+   "missing": 9127,
+   "mean": 162.23,
+   "median": 24.0,
+   "sd": 561.282,
+   "min": 4,
+   "q1": 10.0,
+   "q3": 81.0,
+   "max": 10665,
+   "iqr": 71.0,
+   "skew": 9.033
+  },
+  "Years_Since_Release": {
+   "n": 16448,
+   "missing": 269,
+   "mean": 18.511,
+   "median": 18.0,
+   "sd": 5.877,
+   "min": 5,
+   "q1": 15.0,
+   "q3": 22.0,
+   "max": 45,
+   "iqr": 7.0,
+   "skew": 0.973
+  }
+ },
+ "outliers": {
+  "q1": 0.06,
+  "q3": 0.47,
+  "iqr": 0.41,
+  "lower_fence": -0.555,
+  "upper_fence": 1.085,
+  "count": 1891,
+  "pct_games": 11.3,
+  "sales_share_pct": 61.9,
+  "max_non_outlier": 1.08
+ },
+ "genres": {
+  "Action": {
+   "games": 3370,
+   "sales": 1745.27,
+   "share_pct": 19.6,
+   "avg_sales": 0.52,
+   "avg_critic": 66.6
+  },
+  "Sports": {
+   "games": 2348,
+   "sales": 1332.0,
+   "share_pct": 14.9,
+   "avg_sales": 0.57,
+   "avg_critic": 72.0
+  },
+  "Shooter": {
+   "games": 1323,
+   "sales": 1052.94,
+   "share_pct": 11.8,
+   "avg_sales": 0.8,
+   "avg_critic": 70.2
+  },
+  "Role-Playing": {
+   "games": 1500,
+   "sales": 934.4,
+   "share_pct": 10.5,
+   "avg_sales": 0.62,
+   "avg_critic": 72.7
+  },
+  "Platform": {
+   "games": 888,
+   "sales": 828.08,
+   "share_pct": 9.3,
+   "avg_sales": 0.93,
+   "avg_critic": 68.1
+  },
+  "Misc": {
+   "games": 1750,
+   "sales": 803.18,
+   "share_pct": 9.0,
+   "avg_sales": 0.46,
+   "avg_critic": 66.6
+  },
+  "Racing": {
+   "games": 1249,
+   "sales": 728.9,
+   "share_pct": 8.2,
+   "avg_sales": 0.58,
+   "avg_critic": 68.0
+  },
+  "Fighting": {
+   "games": 849,
+   "sales": 447.48,
+   "share_pct": 5.0,
+   "avg_sales": 0.53,
+   "avg_critic": 69.2
+  },
+  "Simulation": {
+   "games": 874,
+   "sales": 390.42,
+   "share_pct": 4.4,
+   "avg_sales": 0.45,
+   "avg_critic": 68.6
+  },
+  "Puzzle": {
+   "games": 580,
+   "sales": 243.02,
+   "share_pct": 2.7,
+   "avg_sales": 0.42,
+   "avg_critic": 67.4
+  },
+  "Adventure": {
+   "games": 1303,
+   "sales": 237.69,
+   "share_pct": 2.7,
+   "avg_sales": 0.18,
+   "avg_critic": 65.3
+  },
+  "Strategy": {
+   "games": 683,
+   "sales": 174.5,
+   "share_pct": 2.0,
+   "avg_sales": 0.26,
+   "avg_critic": 72.1
+  }
+ },
+ "families": {
+  "Sony PlayStation": {
+   "games": 6723,
+   "sales": 3588.4,
+   "share_pct": 40.2,
+   "na": 1544.3,
+   "eu": 1104.1,
+   "jp": 473.9,
+   "other": 466.3,
+   "jp_share_pct": 13.2,
+   "avg_critic": 69.5
+  },
+  "Nintendo": {
+   "games": 6271,
+   "sales": 3499.8,
+   "share_pct": 39.2,
+   "na": 1762.7,
+   "eu": 780.7,
+   "jp": 762.0,
+   "other": 191.7,
+   "jp_share_pct": 21.8,
+   "avg_critic": 65.7
+  },
+  "Microsoft Xbox": {
+   "games": 2333,
+   "sales": 1389.3,
+   "share_pct": 15.6,
+   "na": 882.3,
+   "eu": 383.3,
+   "jp": 14.1,
+   "other": 108.8,
+   "jp_share_pct": 1.0,
+   "avg_critic": 69.6
+  },
+  "PC": {
+   "games": 974,
+   "sales": 260.3,
+   "share_pct": 2.9,
+   "na": 94.5,
+   "eu": 142.4,
+   "jp": 0.2,
+   "other": 22.4,
+   "jp_share_pct": 0.1,
+   "avg_critic": 75.9
+  },
+  "Atari": {
+   "games": 133,
+   "sales": 97.1,
+   "share_pct": 1.1,
+   "na": 90.6,
+   "eu": 5.5,
+   "jp": 0.0,
+   "other": 0.9,
+   "jp_share_pct": 0.0,
+   "avg_critic": null
+  },
+  "Sega": {
+   "games": 259,
+   "sales": 79.8,
+   "share_pct": 0.9,
+   "na": 26.4,
+   "eu": 8.1,
+   "jp": 44.0,
+   "other": 1.3,
+   "jp_share_pct": 55.1,
+   "avg_critic": 87.4
+  },
+  "Other / Retro": {
+   "games": 24,
+   "sales": 3.1,
+   "share_pct": 0.0,
+   "na": 0.0,
+   "eu": 0.0,
+   "jp": 3.1,
+   "other": 0.0,
+   "jp_share_pct": 100.0,
+   "avg_critic": null
+  }
+ },
+ "top_publishers": [
+  {
+   "name": "Nintendo",
+   "games": 706,
+   "sales": 1788.8,
+   "share_pct": 20.1,
+   "avg_critic": 75.5
+  },
+  {
+   "name": "Electronic Arts",
+   "games": 1356,
+   "sales": 1117.0,
+   "share_pct": 12.5,
+   "avg_critic": 74.5
+  },
+  {
+   "name": "Activision",
+   "games": 985,
+   "sales": 731.2,
+   "share_pct": 8.2,
+   "avg_critic": 69.7
+  },
+  {
+   "name": "Sony Computer Entertainment",
+   "games": 687,
+   "sales": 606.5,
+   "share_pct": 6.8,
+   "avg_critic": 74.0
+  },
+  {
+   "name": "Ubisoft",
+   "games": 933,
+   "sales": 471.6,
+   "share_pct": 5.3,
+   "avg_critic": 68.5
+  },
+  {
+   "name": "Take-Two Interactive",
+   "games": 422,
+   "sales": 403.8,
+   "share_pct": 4.5,
+   "avg_critic": 75.0
+  },
+  {
+   "name": "THQ",
+   "games": 715,
+   "sales": 338.4,
+   "share_pct": 3.8,
+   "avg_critic": 66.7
+  },
+  {
+   "name": "Konami Digital Entertainment",
+   "games": 834,
+   "sales": 282.4,
+   "share_pct": 3.2,
+   "avg_critic": 68.3
+  },
+  {
+   "name": "Sega",
+   "games": 638,
+   "sales": 270.3,
+   "share_pct": 3.0,
+   "avg_critic": 69.7
+  },
+  {
+   "name": "Namco Bandai Games",
+   "games": 939,
+   "sales": 254.6,
+   "share_pct": 2.9,
+   "avg_critic": 66.4
+  }
+ ],
+ "yearly": {
+  "1980": {
+   "games": 9,
+   "sales": 11.4
+  },
+  "1981": {
+   "games": 46,
+   "sales": 35.8
+  },
+  "1982": {
+   "games": 36,
+   "sales": 28.9
+  },
+  "1983": {
+   "games": 17,
+   "sales": 16.8
+  },
+  "1984": {
+   "games": 14,
+   "sales": 50.4
+  },
+  "1985": {
+   "games": 14,
+   "sales": 53.9
+  },
+  "1986": {
+   "games": 21,
+   "sales": 37.1
+  },
+  "1987": {
+   "games": 16,
+   "sales": 21.7
+  },
+  "1988": {
+   "games": 15,
+   "sales": 47.2
+  },
+  "1989": {
+   "games": 17,
+   "sales": 73.5
+  },
+  "1990": {
+   "games": 16,
+   "sales": 49.4
+  },
+  "1991": {
+   "games": 41,
+   "sales": 32.2
+  },
+  "1992": {
+   "games": 43,
+   "sales": 76.2
+  },
+  "1993": {
+   "games": 60,
+   "sales": 46.0
+  },
+  "1994": {
+   "games": 121,
+   "sales": 79.2
+  },
+  "1995": {
+   "games": 219,
+   "sales": 88.1
+  },
+  "1996": {
+   "games": 263,
+   "sales": 199.1
+  },
+  "1997": {
+   "games": 289,
+   "sales": 201.0
+  },
+  "1998": {
+   "games": 379,
+   "sales": 256.4
+  },
+  "1999": {
+   "games": 338,
+   "sales": 251.3
+  },
+  "2000": {
+   "games": 350,
+   "sales": 201.6
+  },
+  "2001": {
+   "games": 482,
+   "sales": 331.5
+  },
+  "2002": {
+   "games": 829,
+   "sales": 395.5
+  },
+  "2003": {
+   "games": 775,
+   "sales": 357.8
+  },
+  "2004": {
+   "games": 762,
+   "sales": 419.0
+  },
+  "2005": {
+   "games": 939,
+   "sales": 458.3
+  },
+  "2006": {
+   "games": 1006,
+   "sales": 518.2
+  },
+  "2007": {
+   "games": 1197,
+   "sales": 605.4
+  },
+  "2008": {
+   "games": 1427,
+   "sales": 671.8
+  },
+  "2009": {
+   "games": 1426,
+   "sales": 658.9
+  },
+  "2010": {
+   "games": 1255,
+   "sales": 590.6
+  },
+  "2011": {
+   "games": 1136,
+   "sales": 507.8
+  },
+  "2012": {
+   "games": 653,
+   "sales": 355.8
+  },
+  "2013": {
+   "games": 544,
+   "sales": 361.2
+  },
+  "2014": {
+   "games": 581,
+   "sales": 331.5
+  },
+  "2015": {
+   "games": 606,
+   "sales": 268.0
+  },
+  "2016": {
+   "games": 502,
+   "sales": 130.1
+  }
+ },
+ "peak_year": 2008,
+ "peak_year_sales": 671.8,
+ "min_trend_year_sales_2016": 130.1,
+ "top_games": [
+  {
+   "name": "Wii Sports",
+   "platform": "Wii",
+   "year": 2006,
+   "genre": "Sports",
+   "sales": 82.53,
+   "critic": 76,
+   "user": 8.0
+  },
+  {
+   "name": "Super Mario Bros.",
+   "platform": "NES",
+   "year": 1985,
+   "genre": "Platform",
+   "sales": 40.24,
+   "critic": null,
+   "user": null
+  },
+  {
+   "name": "Mario Kart Wii",
+   "platform": "Wii",
+   "year": 2008,
+   "genre": "Racing",
+   "sales": 35.52,
+   "critic": 82,
+   "user": 8.3
+  },
+  {
+   "name": "Wii Sports Resort",
+   "platform": "Wii",
+   "year": 2009,
+   "genre": "Sports",
+   "sales": 32.77,
+   "critic": 80,
+   "user": 8.0
+  },
+  {
+   "name": "Pokemon Red/Pokemon Blue",
+   "platform": "GB",
+   "year": 1996,
+   "genre": "Role-Playing",
+   "sales": 31.37,
+   "critic": null,
+   "user": null
+  },
+  {
+   "name": "Tetris",
+   "platform": "GB",
+   "year": 1989,
+   "genre": "Puzzle",
+   "sales": 30.26,
+   "critic": null,
+   "user": null
+  },
+  {
+   "name": "New Super Mario Bros.",
+   "platform": "DS",
+   "year": 2006,
+   "genre": "Platform",
+   "sales": 29.8,
+   "critic": 89,
+   "user": 8.5
+  },
+  {
+   "name": "Wii Play",
+   "platform": "Wii",
+   "year": 2006,
+   "genre": "Misc",
+   "sales": 28.92,
+   "critic": 58,
+   "user": 6.6
+  },
+  {
+   "name": "New Super Mario Bros. Wii",
+   "platform": "Wii",
+   "year": 2009,
+   "genre": "Platform",
+   "sales": 28.32,
+   "critic": 87,
+   "user": 8.4
+  },
+  {
+   "name": "Duck Hunt",
+   "platform": "NES",
+   "year": 1984,
+   "genre": "Shooter",
+   "sales": 28.31,
+   "critic": null,
+   "user": null
+  }
+ ],
+ "tiers": {
+  "Blockbuster": {
+   "games": 62,
+   "sales": 1136.6,
+   "avg_sales": 18.33,
+   "avg_critic": 86.8,
+   "avg_user": 7.38,
+   "avg_gap": 1.3
+  },
+  "Major": {
+   "games": 2013,
+   "sales": 4573.7,
+   "avg_sales": 2.27,
+   "avg_critic": 79.0,
+   "avg_user": 7.55,
+   "avg_gap": 0.34
+  },
+  "Modest": {
+   "games": 8751,
+   "sales": 2946.1,
+   "avg_sales": 0.34,
+   "avg_critic": 68.2,
+   "avg_user": 7.08,
+   "avg_gap": -0.23
+  },
+  "Niche": {
+   "games": 5891,
+   "sales": 261.4,
+   "avg_sales": 0.04,
+   "avg_critic": 63.9,
+   "avg_user": 6.9,
+   "avg_gap": -0.4
+  }
+ },
+ "coverage_bias": {
+  "scored_mean_sales": 0.689,
+  "unscored_mean_sales": 0.386,
+  "scored_median_sales": 0.24,
+  "unscored_median_sales": 0.12,
+  "scored_sales_share_pct": 62.9,
+  "scored_games_share_pct": 48.7,
+  "unscored_games_share_pct": 51.3
+ },
+ "era_coverage": [
+  {
+   "era": "1980-1999",
+   "games": 1974,
+   "missing_critic": 1878,
+   "missing_critic_pct": 95.1,
+   "missing_user": 1882,
+   "missing_user_pct": 95.3
+  },
+  {
+   "era": "2000-2005",
+   "games": 4137,
+   "missing_critic": 1240,
+   "missing_critic_pct": 30.0,
+   "missing_user": 1721,
+   "missing_user_pct": 41.6
+  },
+  {
+   "era": "2006-2010",
+   "games": 6311,
+   "missing_critic": 3133,
+   "missing_critic_pct": 49.6,
+   "missing_user": 3388,
+   "missing_user_pct": 53.7
+  },
+  {
+   "era": "2011-2016",
+   "games": 4022,
+   "missing_critic": 2210,
+   "missing_critic_pct": 54.9,
+   "missing_user": 1990,
+   "missing_user_pct": 49.5
+  }
+ ],
+ "family_coverage": [
+  {
+   "family": "Sony PlayStation",
+   "games": 6723,
+   "missing_year": 83,
+   "missing_critic": 3571,
+   "missing_critic_pct": 53.1,
+   "missing_user": 3622,
+   "missing_user_pct": 53.9
+  },
+  {
+   "family": "Nintendo",
+   "games": 6271,
+   "missing_year": 101,
+   "missing_critic": 3825,
+   "missing_critic_pct": 61.0,
+   "missing_user": 4300,
+   "missing_user_pct": 68.6
+  },
+  {
+   "family": "Microsoft Xbox",
+   "games": 2333,
+   "missing_year": 51,
+   "missing_critic": 523,
+   "missing_critic_pct": 22.4,
+   "missing_user": 599,
+   "missing_user_pct": 25.7
+  },
+  {
+   "family": "PC",
+   "games": 974,
+   "missing_year": 17,
+   "missing_critic": 259,
+   "missing_critic_pct": 26.6,
+   "missing_user": 204,
+   "missing_user_pct": 20.9
+  },
+  {
+   "family": "Atari",
+   "games": 133,
+   "missing_year": 17,
+   "missing_critic": 133,
+   "missing_critic_pct": 100.0,
+   "missing_user": 133,
+   "missing_user_pct": 100.0
+  },
+  {
+   "family": "Sega",
+   "games": 259,
+   "missing_year": 0,
+   "missing_critic": 245,
+   "missing_critic_pct": 94.6,
+   "missing_user": 245,
+   "missing_user_pct": 94.6
+  },
+  {
+   "family": "Other / Retro",
+   "games": 24,
+   "missing_year": 0,
+   "missing_critic": 24,
+   "missing_critic_pct": 100.0,
+   "missing_user": 24,
+   "missing_user_pct": 100.0
+  }
+ ],
+ "genre_coverage": [
+  {
+   "genre": "Adventure",
+   "games": 1303,
+   "missing_critic": 980,
+   "missing_critic_pct": 75.2
+  },
+  {
+   "genre": "Misc",
+   "games": 1750,
+   "missing_critic": 1227,
+   "missing_critic_pct": 70.1
+  },
+  {
+   "genre": "Puzzle",
+   "games": 580,
+   "missing_critic": 356,
+   "missing_critic_pct": 61.4
+  },
+  {
+   "genre": "Simulation",
+   "games": 874,
+   "missing_critic": 522,
+   "missing_critic_pct": 59.7
+  },
+  {
+   "genre": "Strategy",
+   "games": 683,
+   "missing_critic": 381,
+   "missing_critic_pct": 55.8
+  },
+  {
+   "genre": "Fighting",
+   "games": 849,
+   "missing_critic": 440,
+   "missing_critic_pct": 51.8
+  },
+  {
+   "genre": "Role-Playing",
+   "games": 1500,
+   "missing_critic": 763,
+   "missing_critic_pct": 50.9
+  },
+  {
+   "genre": "Sports",
+   "games": 2348,
+   "missing_critic": 1154,
+   "missing_critic_pct": 49.1
+  },
+  {
+   "genre": "Platform",
+   "games": 888,
+   "missing_critic": 391,
+   "missing_critic_pct": 44.0
+  },
+  {
+   "genre": "Action",
+   "games": 3370,
+   "missing_critic": 1480,
+   "missing_critic_pct": 43.9
+  },
+  {
+   "genre": "Racing",
+   "games": 1249,
+   "missing_critic": 507,
+   "missing_critic_pct": 40.6
+  },
+  {
+   "genre": "Shooter",
+   "games": 1323,
+   "missing_critic": 379,
+   "missing_critic_pct": 28.6
+  }
+ ],
+ "correlations": {
+  "critic_vs_global_pearson": 0.245,
+  "critic_vs_log_global": 0.395,
+  "user_vs_global_pearson": 0.088,
+  "critic_vs_user": 0.581,
+  "n_both_scores": 7017,
+  "mean_critic_minus_user_10": -0.16,
+  "pct_user_higher": 55.1
+ },
+ "concentration": {
+  "top10_publishers_share_pct": 70.2,
+  "nintendo_share_pct": 20.1,
+  "top10_games_sales": 368.04,
+  "top10_games_share_pct": 4.13,
+  "top10_games_platforms_counts": {
+   "DS": 1,
+   "GB": 2,
+   "NES": 2,
+   "Wii": 5
+  }
+ },
+ "sales_check_rows": [
+  {
+   "Game_ID": "G00107",
+   "Name": "Tekken 3",
+   "Platform": "PS",
+   "Year_of_Release": 1998,
+   "Region_Sum": 7.18,
+   "Global_Sales": 7.16,
+   "Difference": -0.02
+  },
+  {
+   "Game_ID": "G00153",
+   "Name": "Dragon Quest IX: Sentinels of the Starry Skies",
+   "Platform": "DS",
+   "Year_of_Release": 2009,
+   "Region_Sum": 5.8,
+   "Global_Sales": 5.78,
+   "Difference": -0.02
+  },
+  {
+   "Game_ID": "G00235",
+   "Name": "Guitar Hero III: Legends of Rock",
+   "Platform": "Wii",
+   "Year_of_Release": 2007,
+   "Region_Sum": 4.58,
+   "Global_Sales": 4.6,
+   "Difference": 0.02
+  },
+  {
+   "Game_ID": "G01026",
+   "Name": "The Order: 1886",
+   "Platform": "PS4",
+   "Year_of_Release": 2015,
+   "Region_Sum": 1.72,
+   "Global_Sales": 1.74,
+   "Difference": 0.02
+  },
+  {
+   "Game_ID": "G01378",
+   "Name": "Need For Speed: Undercover",
+   "Platform": "PS2",
+   "Year_of_Release": 2008,
+   "Region_Sum": 1.42,
+   "Global_Sales": 1.4,
+   "Difference": -0.02
+  },
+  {
+   "Game_ID": "G02264",
+   "Name": "Harvest Moon 3D: A New Beginning",
+   "Platform": "3DS",
+   "Year_of_Release": 2012,
+   "Region_Sum": 0.93,
+   "Global_Sales": 0.91,
+   "Difference": -0.02
+  },
+  {
+   "Game_ID": "G02686",
+   "Name": "Metroid Prime Hunters",
+   "Platform": "DS",
+   "Year_of_Release": 2006,
+   "Region_Sum": 0.78,
+   "Global_Sales": 0.76,
+   "Difference": -0.02
+  },
+  {
+   "Game_ID": "G06395",
+   "Name": "R.U.S.E.",
+   "Platform": "X360",
+   "Year_of_Release": 2010,
+   "Region_Sum": 0.25,
+   "Global_Sales": 0.27,
+   "Difference": 0.02
+  }
+ ],
+ "year_anomaly_rows": [
+  {
+   "Game_ID": "G05936",
+   "Name": "Imagine: Makeup Artist",
+   "Platform": "DS",
+   "Year_of_Release": 2020,
+   "Global_Sales": 0.29
+  },
+  {
+   "Game_ID": "G14086",
+   "Name": "Phantasy Star Online 2 Episode 4: Deluxe Package",
+   "Platform": "PS4",
+   "Year_of_Release": 2017,
+   "Global_Sales": 0.04
+  },
+  {
+   "Game_ID": "G16221",
+   "Name": "Phantasy Star Online 2 Episode 4: Deluxe Package",
+   "Platform": "PSV",
+   "Year_of_Release": 2017,
+   "Global_Sales": 0.01
+  },
+  {
+   "Game_ID": "G16384",
+   "Name": "Brothers Conflict: Precious Baby",
+   "Platform": "PSV",
+   "Year_of_Release": 2017,
+   "Global_Sales": 0.01
+  }
+ ],
+ "potential_dupes": [
+  {
+   "Game_ID": "G00605",
+   "Name": "Madden NFL 13",
+   "Platform": "PS3",
+   "Year_of_Release": 2012,
+   "Global_Sales": 2.56,
+   "Note": "Retained - separate sales record for same title/platform/year"
+  },
+  {
+   "Game_ID": "G16232",
+   "Name": "Madden NFL 13",
+   "Platform": "PS3",
+   "Year_of_Release": 2012,
+   "Global_Sales": 0.01,
+   "Note": "Retained - separate sales record for same title/platform/year"
+  }
+ ],
+ "removed_rows": [
+  {
+   "Name": "",
+   "Platform": "GEN",
+   "Year_of_Release": "1993",
+   "Genre": "",
+   "Publisher": "Acclaim Entertainment",
+   "Global_Sales": "2.39",
+   "Reason": "Missing Name and Genre - unusable record"
+  },
+  {
+   "Name": "",
+   "Platform": "GEN",
+   "Year_of_Release": "1993",
+   "Genre": "",
+   "Publisher": "Acclaim Entertainment",
+   "Global_Sales": "0.03",
+   "Reason": "Missing Name and Genre - unusable record"
+  }
+ ],
+ "lowercase_names": 34
+}

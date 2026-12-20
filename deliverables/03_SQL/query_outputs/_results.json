@@ -1,0 +1,1011 @@
+{
+ "tables": {
+  "platforms": 31,
+  "publishers": 581,
+  "genres": 12,
+  "games": 16717,
+  "sales": 16717,
+  "reviews": 16717
+ },
+ "fk_errors": 0,
+ "queries": [
+  {
+   "id": "q01",
+   "title": "Top 10 best-selling games",
+   "concepts": "SELECT, WHERE, ORDER BY, LIMIT, 4-table JOIN",
+   "purpose": "Identify the highest-selling titles and their critic/user reception to anchor the executive summary.",
+   "sql": "SELECT g.name,\n       pl.platform_name,\n       g.year_of_release,\n       gn.genre_name,\n       s.global_sales,\n       r.critic_score,\n       r.user_score\nFROM games g\nJOIN platforms pl ON pl.platform_id = g.platform_id\nJOIN genres    gn ON gn.genre_id    = g.genre_id\nJOIN sales     s  ON s.game_id      = g.game_id\nLEFT JOIN reviews r ON r.game_id    = g.game_id\nWHERE s.global_sales >= 10          -- blockbusters only (>= 10 million)\nORDER BY s.global_sales DESC\nLIMIT 10;",
+   "columns": [
+    "name",
+    "platform_name",
+    "year_of_release",
+    "genre_name",
+    "global_sales",
+    "critic_score",
+    "user_score"
+   ],
+   "rows": [
+    [
+     "Wii Sports",
+     "Wii",
+     2006,
+     "Sports",
+     82.53,
+     76,
+     8.0
+    ],
+    [
+     "Super Mario Bros.",
+     "NES",
+     1985,
+     "Platform",
+     40.24,
+     null,
+     null
+    ],
+    [
+     "Mario Kart Wii",
+     "Wii",
+     2008,
+     "Racing",
+     35.52,
+     82,
+     8.3
+    ],
+    [
+     "Wii Sports Resort",
+     "Wii",
+     2009,
+     "Sports",
+     32.77,
+     80,
+     8.0
+    ],
+    [
+     "Pokemon Red/Pokemon Blue",
+     "GB",
+     1996,
+     "Role-Playing",
+     31.37,
+     null,
+     null
+    ],
+    [
+     "Tetris",
+     "GB",
+     1989,
+     "Puzzle",
+     30.26,
+     null,
+     null
+    ],
+    [
+     "New Super Mario Bros.",
+     "DS",
+     2006,
+     "Platform",
+     29.8,
+     89,
+     8.5
+    ],
+    [
+     "Wii Play",
+     "Wii",
+     2006,
+     "Misc",
+     28.92,
+     58,
+     6.6
+    ],
+    [
+     "New Super Mario Bros. Wii",
+     "Wii",
+     2009,
+     "Platform",
+     28.32,
+     87,
+     8.4
+    ],
+    [
+     "Duck Hunt",
+     "NES",
+     1984,
+     "Shooter",
+     28.31,
+     null,
+     null
+    ]
+   ],
+   "csv": "q01_top_10_best_selling_games.csv",
+   "row_count": 10
+  },
+  {
+   "id": "q02",
+   "title": "Regional market split",
+   "concepts": "Aggregate functions (SUM, ROUND), calculated share",
+   "purpose": "Quantify how global sales divide across North America, Europe, Japan and the rest of the world.",
+   "sql": "SELECT ROUND(SUM(global_sales), 2) AS global_sales_m,\n       ROUND(SUM(na_sales), 2)     AS north_america_m,\n       ROUND(SUM(eu_sales), 2)     AS europe_m,\n       ROUND(SUM(jp_sales), 2)     AS japan_m,\n       ROUND(SUM(other_sales), 2)  AS other_m,\n       ROUND(SUM(na_sales)    / SUM(global_sales) * 100, 1) AS na_share_pct,\n       ROUND(SUM(eu_sales)    / SUM(global_sales) * 100, 1) AS eu_share_pct,\n       ROUND(SUM(jp_sales)    / SUM(global_sales) * 100, 1) AS jp_share_pct,\n       ROUND(SUM(other_sales) / SUM(global_sales) * 100, 1) AS other_share_pct\nFROM sales;",
+   "columns": [
+    "global_sales_m",
+    "north_america_m",
+    "europe_m",
+    "japan_m",
+    "other_m",
+    "na_share_pct",
+    "eu_share_pct",
+    "jp_share_pct",
+    "other_share_pct"
+   ],
+   "rows": [
+    [
+     8917.88,
+     4400.84,
+     2424.14,
+     1297.4,
+     791.26,
+     49.3,
+     27.2,
+     14.5,
+     8.9
+    ]
+   ],
+   "csv": "q02_regional_market_split.csv",
+   "row_count": 1
+  },
+  {
+   "id": "q03",
+   "title": "Genre performance (GROUP BY + HAVING)",
+   "concepts": "GROUP BY, HAVING, COUNT, SUM, AVG, CASE, LEFT JOIN",
+   "purpose": "Compare genres on total sales, average title performance and critic scores; keep genres with at least 500 releases.",
+   "sql": "SELECT gn.genre_name,\n       COUNT(*)                                  AS games,\n       ROUND(SUM(s.global_sales), 1)             AS total_sales_m,\n       ROUND(AVG(s.global_sales), 2)             AS avg_sales_m,\n       COUNT(r.critic_score)                     AS scored_games,\n       ROUND(AVG(r.critic_score), 1)             AS avg_critic_score,\n       ROUND(SUM(CASE WHEN r.critic_score IS NULL THEN 1 ELSE 0 END) * 100.0\n             / COUNT(*), 1)                      AS pct_without_critic\nFROM games g\nJOIN genres gn ON gn.genre_id = g.genre_id\nJOIN sales  s  ON s.game_id   = g.game_id\nLEFT JOIN reviews r ON r.game_id = g.game_id\nGROUP BY gn.genre_id, gn.genre_name\nHAVING COUNT(*) >= 500\nORDER BY total_sales_m DESC;",
+   "columns": [
+    "genre_name",
+    "games",
+    "total_sales_m",
+    "avg_sales_m",
+    "scored_games",
+    "avg_critic_score",
+    "pct_without_critic"
+   ],
+   "rows": [
+    [
+     "Action",
+     3370,
+     1745.3,
+     0.52,
+     1890,
+     66.6,
+     43.9
+    ],
+    [
+     "Sports",
+     2348,
+     1332.0,
+     0.57,
+     1194,
+     72.0,
+     49.1
+    ],
+    [
+     "Shooter",
+     1323,
+     1052.9,
+     0.8,
+     944,
+     70.2,
+     28.6
+    ],
+    [
+     "Role-Playing",
+     1500,
+     934.4,
+     0.62,
+     737,
+     72.7,
+     50.9
+    ],
+    [
+     "Platform",
+     888,
+     828.1,
+     0.93,
+     497,
+     68.1,
+     44.0
+    ],
+    [
+     "Misc",
+     1750,
+     803.2,
+     0.46,
+     523,
+     66.6,
+     70.1
+    ],
+    [
+     "Racing",
+     1249,
+     728.9,
+     0.58,
+     742,
+     68.0,
+     40.6
+    ],
+    [
+     "Fighting",
+     849,
+     447.5,
+     0.53,
+     409,
+     69.2,
+     51.8
+    ],
+    [
+     "Simulation",
+     874,
+     390.4,
+     0.45,
+     352,
+     68.6,
+     59.7
+    ],
+    [
+     "Puzzle",
+     580,
+     243.0,
+     0.42,
+     224,
+     67.4,
+     61.4
+    ],
+    [
+     "Adventure",
+     1303,
+     237.7,
+     0.18,
+     323,
+     65.3,
+     75.2
+    ],
+    [
+     "Strategy",
+     683,
+     174.5,
+     0.26,
+     302,
+     72.1,
+     55.8
+    ]
+   ],
+   "csv": "q03_genre_performance_group_by_having.csv",
+   "row_count": 12
+  },
+  {
+   "id": "q04",
+   "title": "Top publishers by sales and market share",
+   "concepts": "4-table JOIN, GROUP BY, HAVING, scalar subquery, LEFT JOIN",
+   "purpose": "Rank publishers with at least 100M in sales, showing their portfolio size, market share and average critic score.",
+   "sql": "SELECT pub.publisher_name,\n       COUNT(*)                                              AS games_published,\n       ROUND(SUM(s.global_sales), 1)                         AS total_sales_m,\n       ROUND(SUM(s.global_sales)\n             / (SELECT SUM(global_sales) FROM sales) * 100, 1) AS market_share_pct,\n       COUNT(r.critic_score)                                 AS scored_games,\n       ROUND(AVG(r.critic_score), 1)                         AS avg_critic_score\nFROM games g\nJOIN publishers pub ON pub.publisher_id = g.publisher_id\nJOIN sales      s   ON s.game_id        = g.game_id\nLEFT JOIN reviews r ON r.game_id        = g.game_id\nWHERE pub.publisher_name <> 'Unknown Publisher'\nGROUP BY pub.publisher_id, pub.publisher_name\nHAVING SUM(s.global_sales) >= 100\nORDER BY total_sales_m DESC\nLIMIT 10;",
+   "columns": [
+    "publisher_name",
+    "games_published",
+    "total_sales_m",
+    "market_share_pct",
+    "scored_games",
+    "avg_critic_score"
+   ],
+   "rows": [
+    [
+     "Nintendo",
+     706,
+     1788.8,
+     20.1,
+     310,
+     75.5
+    ],
+    [
+     "Electronic Arts",
+     1356,
+     1117.0,
+     12.5,
+     1029,
+     74.5
+    ],
+    [
+     "Activision",
+     985,
+     731.2,
+     8.2,
+     569,
+     69.7
+    ],
+    [
+     "Sony Computer Entertainment",
+     687,
+     606.5,
+     6.8,
+     349,
+     74.0
+    ],
+    [
+     "Ubisoft",
+     933,
+     471.6,
+     5.3,
+     558,
+     68.5
+    ],
+    [
+     "Take-Two Interactive",
+     422,
+     403.8,
+     4.5,
+     294,
+     75.0
+    ],
+    [
+     "THQ",
+     715,
+     338.4,
+     3.8,
+     405,
+     66.7
+    ],
+    [
+     "Konami Digital Entertainment",
+     834,
+     282.4,
+     3.2,
+     328,
+     68.3
+    ],
+    [
+     "Sega",
+     638,
+     270.4,
+     3.0,
+     319,
+     69.7
+    ],
+    [
+     "Namco Bandai Games",
+     939,
+     254.6,
+     2.9,
+     279,
+     66.4
+    ]
+   ],
+   "csv": "q04_top_publishers_by_sales_and_market_share.csv",
+   "row_count": 10
+  },
+  {
+   "id": "q05",
+   "title": "Platform family sales by region",
+   "concepts": "3-table JOIN, GROUP BY, regional share calculation",
+   "purpose": "Show which platform families dominate each region - especially how differently Japan behaves.",
+   "sql": "SELECT pl.platform_family,\n       COUNT(*)                              AS games,\n       ROUND(SUM(s.na_sales), 1)             AS na_m,\n       ROUND(SUM(s.eu_sales), 1)             AS eu_m,\n       ROUND(SUM(s.jp_sales), 1)             AS jp_m,\n       ROUND(SUM(s.other_sales), 1)          AS other_m,\n       ROUND(SUM(s.global_sales), 1)         AS total_sales_m,\n       ROUND(SUM(s.jp_sales) / SUM(s.global_sales) * 100, 1) AS jp_share_pct\nFROM games g\nJOIN platforms pl ON pl.platform_id = g.platform_id\nJOIN sales     s  ON s.game_id      = g.game_id\nGROUP BY pl.platform_family\nORDER BY total_sales_m DESC;",
+   "columns": [
+    "platform_family",
+    "games",
+    "na_m",
+    "eu_m",
+    "jp_m",
+    "other_m",
+    "total_sales_m",
+    "jp_share_pct"
+   ],
+   "rows": [
+    [
+     "Sony PlayStation",
+     6723,
+     1544.3,
+     1104.1,
+     473.9,
+     466.3,
+     3588.4,
+     13.2
+    ],
+    [
+     "Nintendo",
+     6271,
+     1762.7,
+     780.7,
+     762.0,
+     191.7,
+     3499.8,
+     21.8
+    ],
+    [
+     "Microsoft Xbox",
+     2333,
+     882.3,
+     383.3,
+     14.2,
+     108.8,
+     1389.3,
+     1.0
+    ],
+    [
+     "PC",
+     974,
+     94.5,
+     142.4,
+     0.2,
+     22.4,
+     260.3,
+     0.1
+    ],
+    [
+     "Atari",
+     133,
+     90.6,
+     5.5,
+     0.0,
+     0.9,
+     97.1,
+     0.0
+    ],
+    [
+     "Sega",
+     259,
+     26.4,
+     8.1,
+     44.0,
+     1.3,
+     79.8,
+     55.1
+    ],
+    [
+     "Other / Retro",
+     24,
+     0.0,
+     0.0,
+     3.1,
+     0.0,
+     3.1,
+     100.0
+    ]
+   ],
+   "csv": "q05_platform_family_sales_by_region.csv",
+   "row_count": 7
+  },
+  {
+   "id": "q06",
+   "title": "Critic vs user reception by sales tier",
+   "concepts": "GROUP BY, HAVING, LEFT JOIN, conditional aggregates",
+   "purpose": "Test whether blockbusters are rated differently from niche titles by critics and players (tiers with at least 50 releases).",
+   "sql": "SELECT g.sales_tier,\n       COUNT(*)                                          AS games,\n       ROUND(AVG(s.global_sales), 2)                     AS avg_sales_m,\n       COUNT(r.critic_score)                             AS scored_games,\n       ROUND(AVG(r.critic_score), 1)                     AS avg_critic_score,\n       ROUND(AVG(r.user_score), 2)                       AS avg_user_score,\n       ROUND(AVG(r.critic_score / 10.0 - r.user_score), 2) AS avg_critic_minus_user\nFROM games g\nJOIN sales s ON s.game_id = g.game_id\nLEFT JOIN reviews r ON r.game_id = g.game_id\nGROUP BY g.sales_tier\nHAVING COUNT(*) >= 50\nORDER BY avg_sales_m DESC;",
+   "columns": [
+    "sales_tier",
+    "games",
+    "avg_sales_m",
+    "scored_games",
+    "avg_critic_score",
+    "avg_user_score",
+    "avg_critic_minus_user"
+   ],
+   "rows": [
+    [
+     "Blockbuster",
+     62,
+     18.33,
+     40,
+     86.8,
+     7.38,
+     1.3
+    ],
+    [
+     "Major",
+     2013,
+     2.27,
+     1318,
+     79.0,
+     7.55,
+     0.34
+    ],
+    [
+     "Modest",
+     8751,
+     0.34,
+     4734,
+     68.2,
+     7.08,
+     -0.23
+    ],
+    [
+     "Niche",
+     5891,
+     0.04,
+     2045,
+     63.9,
+     6.9,
+     -0.4
+    ]
+   ],
+   "csv": "q06_critic_vs_user_reception_by_sales_tier.csv",
+   "row_count": 4
+  },
+  {
+   "id": "q07",
+   "title": "Annual sales trend 2000-2016 with year-over-year change",
+   "concepts": "JOIN, GROUP BY, CTE, window function LAG()",
+   "purpose": "Track how the retail console market rose to 2008 and then declined.",
+   "sql": "WITH yearly AS (\n    SELECT g.year_of_release AS release_year,\n           COUNT(*)          AS games_released,\n           ROUND(SUM(s.global_sales), 1) AS total_sales_m\n    FROM games g\n    JOIN sales s ON s.game_id = g.game_id\n    WHERE g.year_of_release BETWEEN 2000 AND 2016\n    GROUP BY g.year_of_release\n)\nSELECT release_year,\n       games_released,\n       total_sales_m,\n       ROUND(total_sales_m - LAG(total_sales_m) OVER (ORDER BY release_year), 1) AS yoy_change_m\nFROM yearly\nORDER BY release_year;",
+   "columns": [
+    "release_year",
+    "games_released",
+    "total_sales_m",
+    "yoy_change_m"
+   ],
+   "rows": [
+    [
+     2000,
+     350,
+     201.6,
+     null
+    ],
+    [
+     2001,
+     482,
+     331.5,
+     129.9
+    ],
+    [
+     2002,
+     829,
+     395.5,
+     64.0
+    ],
+    [
+     2003,
+     775,
+     357.8,
+     -37.7
+    ],
+    [
+     2004,
+     762,
+     419.1,
+     61.3
+    ],
+    [
+     2005,
+     939,
+     458.3,
+     39.2
+    ],
+    [
+     2006,
+     1006,
+     518.2,
+     59.9
+    ],
+    [
+     2007,
+     1197,
+     605.4,
+     87.2
+    ],
+    [
+     2008,
+     1427,
+     671.8,
+     66.4
+    ],
+    [
+     2009,
+     1426,
+     658.9,
+     -12.9
+    ],
+    [
+     2010,
+     1255,
+     590.6,
+     -68.3
+    ],
+    [
+     2011,
+     1136,
+     507.8,
+     -82.8
+    ],
+    [
+     2012,
+     653,
+     355.8,
+     -152.0
+    ],
+    [
+     2013,
+     544,
+     361.2,
+     5.4
+    ],
+    [
+     2014,
+     581,
+     331.5,
+     -29.7
+    ],
+    [
+     2015,
+     606,
+     268.1,
+     -63.4
+    ],
+    [
+     2016,
+     502,
+     130.1,
+     -138.0
+    ]
+   ],
+   "csv": "q07_annual_sales_trend_2000_2016_with_year_over_year_change.csv",
+   "row_count": 17
+  },
+  {
+   "id": "q08",
+   "title": "Critically acclaimed but low-selling games",
+   "concepts": "6-table JOIN, WHERE filters, ORDER BY two keys, LIMIT",
+   "purpose": "Find high-quality titles (critic score >= 85) that sold under 0.5M - potential hidden gems or marketing failures.",
+   "sql": "SELECT g.name,\n       pl.platform_name,\n       g.year_of_release,\n       gn.genre_name,\n       pub.publisher_name,\n       s.global_sales,\n       r.critic_score,\n       r.user_score\nFROM games g\nJOIN platforms  pl  ON pl.platform_id  = g.platform_id\nJOIN genres     gn  ON gn.genre_id     = g.genre_id\nJOIN publishers pub ON pub.publisher_id = g.publisher_id\nJOIN sales      s   ON s.game_id       = g.game_id\nJOIN reviews    r   ON r.game_id       = g.game_id\nWHERE r.critic_score >= 85\n  AND s.global_sales < 0.5\n  AND g.year_of_release BETWEEN 2000 AND 2016\nORDER BY r.critic_score DESC, s.global_sales ASC\nLIMIT 15;",
+   "columns": [
+    "name",
+    "platform_name",
+    "year_of_release",
+    "genre_name",
+    "publisher_name",
+    "global_sales",
+    "critic_score",
+    "user_score"
+   ],
+   "rows": [
+    [
+     "The Orange Box",
+     "PC",
+     2007,
+     "Shooter",
+     "Electronic Arts",
+     0.14,
+     96,
+     9.3
+    ],
+    [
+     "BioShock",
+     "PC",
+     2007,
+     "Shooter",
+     "Take-Two Interactive",
+     0.41,
+     96,
+     8.5
+    ],
+    [
+     "Grand Theft Auto: Vice City",
+     "PC",
+     2003,
+     "Action",
+     "Take-Two Interactive",
+     0.04,
+     94,
+     8.8
+    ],
+    [
+     "Ninja Gaiden Black",
+     "XB",
+     2005,
+     "Action",
+     "Microsoft Game Studios",
+     0.09,
+     94,
+     8.7
+    ],
+    [
+     "Sid Meier's Civilization IV",
+     "PC",
+     2005,
+     "Strategy",
+     "Take-Two Interactive",
+     0.16,
+     94,
+     8.3
+    ],
+    [
+     "The Elder Scrolls IV: Oblivion",
+     "PC",
+     2006,
+     "Role-Playing",
+     "Take-Two Interactive",
+     0.25,
+     94,
+     8.1
+    ],
+    [
+     "Mass Effect 2",
+     "PC",
+     2010,
+     "Role-Playing",
+     "Electronic Arts",
+     0.39,
+     94,
+     8.8
+    ],
+    [
+     "Grand Theft Auto III",
+     "PC",
+     2002,
+     "Action",
+     "Take-Two Interactive",
+     0.01,
+     93,
+     8.4
+    ],
+    [
+     "Unreal Tournament 2004",
+     "PC",
+     2004,
+     "Shooter",
+     "Atari",
+     0.02,
+     93,
+     8.9
+    ],
+    [
+     "Company of Heroes",
+     "PC",
+     2006,
+     "Strategy",
+     "THQ",
+     0.05,
+     93,
+     8.8
+    ],
+    [
+     "Skies of Arcadia",
+     "DC",
+     2000,
+     "Role-Playing",
+     "Sega",
+     0.09,
+     93,
+     9.4
+    ],
+    [
+     "Star Wars: Knights of the Old Republic",
+     "PC",
+     2003,
+     "Role-Playing",
+     "LucasArts",
+     0.14,
+     93,
+     9.0
+    ],
+    [
+     "Odin Sphere: Leifthrasir",
+     "PSV",
+     2016,
+     "Role-Playing",
+     "Nippon Ichi Software",
+     0.14,
+     93,
+     7.9
+    ],
+    [
+     "Metal Gear Solid: The Legacy Collection",
+     "PS3",
+     2013,
+     "Adventure",
+     "Konami Digital Entertainment",
+     0.4,
+     93,
+     9.0
+    ],
+    [
+     "The Sims Deluxe",
+     "PC",
+     2002,
+     "Simulation",
+     "Electronic Arts",
+     0.04,
+     92,
+     8.2
+    ]
+   ],
+   "csv": "q08_critically_acclaimed_but_low_selling_games.csv",
+   "row_count": 15
+  },
+  {
+   "id": "q09",
+   "title": "Top two genres in every platform family",
+   "concepts": "CTE, 4-table JOIN, window function RANK() OVER (PARTITION BY)",
+   "purpose": "Show how genre leadership differs across the Sony, Nintendo, Microsoft and PC ecosystems.",
+   "sql": "WITH family_genre AS (\n    SELECT pl.platform_family,\n           gn.genre_name,\n           COUNT(*)                      AS games,\n           ROUND(SUM(s.global_sales), 1) AS total_sales_m\n    FROM games g\n    JOIN platforms pl ON pl.platform_id = g.platform_id\n    JOIN genres    gn ON gn.genre_id    = g.genre_id\n    JOIN sales     s  ON s.game_id      = g.game_id\n    GROUP BY pl.platform_family, gn.genre_name\n),\nranked AS (\n    SELECT family_genre.*,\n           RANK() OVER (PARTITION BY platform_family ORDER BY total_sales_m DESC) AS genre_rank\n    FROM family_genre\n)\nSELECT platform_family, genre_rank, genre_name, total_sales_m, games\nFROM ranked\nWHERE genre_rank <= 2\nORDER BY platform_family, genre_rank;",
+   "columns": [
+    "platform_family",
+    "genre_rank",
+    "genre_name",
+    "total_sales_m",
+    "games"
+   ],
+   "rows": [
+    [
+     "Atari",
+     1,
+     "Action",
+     29.3,
+     61
+    ],
+    [
+     "Atari",
+     2,
+     "Shooter",
+     26.5,
+     24
+    ],
+    [
+     "Microsoft Xbox",
+     1,
+     "Shooter",
+     400.9,
+     373
+    ],
+    [
+     "Microsoft Xbox",
+     2,
+     "Action",
+     326.3,
+     563
+    ],
+    [
+     "Nintendo",
+     1,
+     "Platform",
+     578.3,
+     512
+    ],
+    [
+     "Nintendo",
+     2,
+     "Action",
+     474.5,
+     1166
+    ],
+    [
+     "Other / Retro",
+     1,
+     "Fighting",
+     1.4,
+     11
+    ],
+    [
+     "Other / Retro",
+     2,
+     "Role-Playing",
+     1.3,
+     5
+    ],
+    [
+     "PC",
+     1,
+     "Simulation",
+     52.6,
+     120
+    ],
+    [
+     "PC",
+     2,
+     "Role-Playing",
+     47.7,
+     104
+    ],
+    [
+     "Sega",
+     1,
+     "Platform",
+     20.3,
+     16
+    ],
+    [
+     "Sega",
+     2,
+     "Fighting",
+     16.3,
+     48
+    ],
+    [
+     "Sony PlayStation",
+     1,
+     "Action",
+     878.7,
+     1401
+    ],
+    [
+     "Sony PlayStation",
+     2,
+     "Sports",
+     629.5,
+     1039
+    ]
+   ],
+   "csv": "q09_top_two_genres_in_every_platform_family.csv",
+   "row_count": 14
+  },
+  {
+   "id": "q10",
+   "title": "SQL data-quality audit: missing scores by platform family",
+   "concepts": "LEFT JOIN, conditional SUM, percentage calculation",
+   "purpose": "Prove inside SQL that score coverage is uneven across platform families, supporting the Part 5 bias audit.",
+   "sql": "SELECT pl.platform_family,\n       COUNT(*)                                          AS games,\n       SUM(CASE WHEN g.year_of_release IS NULL THEN 1 ELSE 0 END) AS missing_year,\n       SUM(CASE WHEN r.critic_score IS NULL THEN 1 ELSE 0 END)    AS missing_critic,\n       SUM(CASE WHEN r.user_score   IS NULL THEN 1 ELSE 0 END)    AS missing_user,\n       ROUND(SUM(CASE WHEN r.critic_score IS NULL THEN 1 ELSE 0 END) * 100.0\n             / COUNT(*), 1)                              AS missing_critic_pct\nFROM games g\nJOIN platforms pl ON pl.platform_id = g.platform_id\nLEFT JOIN reviews r ON r.game_id = g.game_id\nGROUP BY pl.platform_family\nORDER BY games DESC;",
+   "columns": [
+    "platform_family",
+    "games",
+    "missing_year",
+    "missing_critic",
+    "missing_user",
+    "missing_critic_pct"
+   ],
+   "rows": [
+    [
+     "Sony PlayStation",
+     6723,
+     83,
+     3571,
+     3622,
+     53.1
+    ],
+    [
+     "Nintendo",
+     6271,
+     101,
+     3825,
+     4300,
+     61.0
+    ],
+    [
+     "Microsoft Xbox",
+     2333,
+     51,
+     523,
+     599,
+     22.4
+    ],
+    [
+     "PC",
+     974,
+     17,
+     259,
+     204,
+     26.6
+    ],
+    [
+     "Sega",
+     259,
+     0,
+     245,
+     245,
+     94.6
+    ],
+    [
+     "Atari",
+     133,
+     17,
+     133,
+     133,
+     100.0
+    ],
+    [
+     "Other / Retro",
+     24,
+     0,
+     24,
+     24,
+     100.0
+    ]
+   ],
+   "csv": "q10_sql_data_quality_audit_missing_scores_by_platform_family.csv",
+   "row_count": 7
+  }
+ ]
+}

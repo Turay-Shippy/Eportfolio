@@ -1,0 +1,5 @@
+sales_tier,games,avg_sales_m,scored_games,avg_critic_score,avg_user_score,avg_critic_minus_user
+Blockbuster,62,18.33,40,86.8,7.38,1.3
+Major,2013,2.27,1318,79.0,7.55,0.34
+Modest,8751,0.34,4734,68.2,7.08,-0.23
+Niche,5891,0.04,2045,63.9,6.9,-0.4

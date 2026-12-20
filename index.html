@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f2e54">
+  <title>Data Science Final Project Portfolio | ITT117</title>
+  <meta name="description"
+    content="ITT117 Introduction to Data Science and Programming — final project portfolio on 16,717 video game releases (1980–2016): problem definition, Excel cleaning, SQL, an interactive dashboard and a data ethics audit.">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f2e54'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='15' fill='%23ffffff' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to portfolio</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">D</span>
+        <span class="brand-text">
+          <strong>Data Science Final Project</strong>
+          <small>ITT117 &middot; Portfolio</small>
+        </span>
+      </a>
+      <nav class="part-nav" aria-label="Project parts">
+        <a href="#downloads" title="Download the dataset and cleaning files">Downloads</a>
+        <a href="#part-1" title="Problem definition &amp; data dictionary">01</a>
+        <a href="#part-2" title="Excel cleaning &amp; transformation">02</a>
+        <a href="#part-3" title="Relational SQL execution">03</a>
+        <a href="#part-4" title="Dashboard &amp; storytelling">04</a>
+        <a href="#part-5" title="Data ethics &amp; bias audit">05</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="wrap">
+        <p class="kicker">University of the Commonwealth Caribbean &middot; ITT117</p>
+        <h1>Global Video Game Sales &amp; Reception<br><span>1980&ndash;2016 &middot; Final Project Portfolio</span>
+        </h1>
+        <p class="lede">
+          This is my final project for ITT117. I worked through a Kaggle dataset of 16,717 video game
+          releases from start to finish: setting the questions, cleaning the data in Excel, loading it
+          into a SQLite database, building a dashboard and finishing with a look at the ethics of the data.
+        </p>
+        <dl class="meta">
+          <div>
+            <dt>Prepared by</dt>
+            <dd>Turay Shippy &middot; 20247278</dd>
+          </div>
+          <div>
+            <dt>Lecturer</dt>
+            <dd>Stefan Watson</dd>
+          </div>
+          <div>
+            <dt>Weighting</dt>
+            <dd>40%</dd>
+          </div>
+          <div>
+            <dt>Academic year</dt>
+            <dd>2026</dd>
+          </div>
+          <div>
+            <dt>Dataset</dt>
+            <dd><a href="https://www.kaggle.com/datasets/rush4ratio/video-game-sales-with-ratings" target="_blank"
+                rel="noopener">Video Game Sales with Ratings</a></dd>
+          </div>
+        </dl>
+        <div class="hero-stats">
+          <div class="hero-stat"><b>16,717</b><span>cleaned game releases (down from 16,719 raw rows)</span></div>
+          <div class="hero-stat"><b>8,917.88M</b><span>units sold across NA, EU, JP and Other</span></div>
+          <div class="hero-stat"><b>10 queries</b><span>on 6 related SQLite tables</span></div>
+          <div class="hero-stat"><b>51.3%</b><span>of games have no critic score &mdash; left blank, never zeroed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads" class="files">
+      <div class="wrap">
+        <div class="files-head">
+          <p class="kicker">Downloads</p>
+          <h2>Dataset and cleaning files</h2>
+          <p class="files-sub">The data itself, plus the records of how I cleaned it and what changed along the way.
+            Everything else in the project is in the <code>deliverables/</code> folder.</p>
+        </div>
+
+        <div class="dl-groups">
+          <div class="dl-group">
+            <h3>The dataset</h3>
+            <p class="group-note">The original Kaggle file and the cleaned version I worked from.</p>
+            <div class="dl-grid">
+              <a class="dl" href="data/raw/Video_Games_Sales_as_at_22_Dec_2016.csv"><span class="ext">CSV</span>Raw data
+                (16,719 &times; 16)</a>
+              <a class="dl" href="data/clean/video_games_clean.csv"><span class="ext">CSV</span>Cleaned data (16,717
+                &times; 27)</a>
+              <a class="dl" href="deliverables/02_Excel_Cleaning/Video_Games_Sales_Cleaned_Workbook.xlsx"><span
+                  class="ext">XLSX</span>Cleaned Excel workbook (11 sheets)</a>
+            </div>
+          </div>
+          <div class="dl-group">
+            <h3>Cleaning progress and changes</h3>
+            <p class="group-note">Each step I took, the rows affected and the reasons why.</p>
+            <div class="dl-grid">
+              <a class="dl" href="deliverables/02_Excel_Cleaning/01_Cleaning_Log.csv"><span
+                  class="ext">CSV</span>Cleaning log (13 steps)</a>
+              <a class="dl" href="deliverables/02_Excel_Cleaning/02_Removed_Rows.csv"><span
+                  class="ext">CSV</span>Removed rows (2)</a>
+              <a class="dl" href="deliverables/02_Excel_Cleaning/03_Cleaning_Report.docx"><span
+                  class="ext">DOCX</span>Cleaning and EDA report</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+      <!-- ============================== PART 1 ============================== -->
+      <section id="part-1" class="part">
+        <p class="part-label"><span class="pill">Part 1</span> Modules 1 &amp; 2</p>
+        <h2>Problem Definition &amp; Data Dictionary</h2>
+        <p class="blurb">I started by working out what I actually wanted to find out. The dataset is Kaggle&rsquo;s
+          <em>Video Game Sales with Ratings</em>: 16,719 releases with retail sales and review scores from VGChartz and
+          Metacritic, frozen on 22 December 2016.</p>
+
+        <h3>Four questions I set out to answer</h3>
+        <div class="q-grid">
+          <div class="q-card">
+            <span class="q-id">Q1 &middot; MARKET MIX</span>
+            <p>Which genres and platform families sell the most worldwide, and how does that differ by region?</p>
+            <small>Measured with total sales, regional share and number of games.</small>
+          </div>
+          <div class="q-card">
+            <span class="q-id">Q2 &middot; TREND</span>
+            <p>How did yearly releases and sales change between 1980 and 2016, and which year was the peak?</p>
+            <small>Measured with annual sales, release counts and year-over-year change.</small>
+          </div>
+          <div class="q-card">
+            <span class="q-id">Q3 &middot; RECEPTION VS SALES</span>
+            <p>Do critics and players agree with each other, and how closely is each score linked to sales?</p>
+            <small>Measured with average scores, the critic&ndash;user gap and correlation.</small>
+          </div>
+          <div class="q-card">
+            <span class="q-id">Q4 &middot; CONCENTRATION &amp; COVERAGE</span>
+            <p>How concentrated is the market among publishers, and how does missing review coverage affect the score
+              results?</p>
+            <small>Measured with top-publisher shares and missing-score rates by era, family and genre.</small>
+          </div>
+        </div>
+
+        <h3>About the dataset</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Detail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="key">Source</td>
+                <td>Video Game Sales with Ratings on Kaggle (published by rush4ratio), built from VGChartz retail
+                  estimates and Metacritic scores, file dated 22 December 2016</td>
+              </tr>
+              <tr>
+                <td class="key">Shape</td>
+                <td>16,719 rows &times; 16 columns raw &rarr; 16,717 rows &times; 27 columns cleaned (new ID, lookups,
+                  calculated columns and audit flags added)</td>
+              </tr>
+              <tr>
+                <td class="key">Keys</td>
+                <td>Surrogate primary key <code>Game_ID</code> (G00001&ndash;G16717). Name + Platform + Year isn&rsquo;t
+                  quite unique &mdash; there is one Madden NFL 13 pair.</td>
+              </tr>
+              <tr>
+                <td class="key">Licence</td>
+                <td>Redistributed through the Kaggle listing; the VGChartz and Metacritic terms also apply. Used here
+                  for non-commercial coursework with full attribution.</td>
+              </tr>
+              <tr>
+                <td class="key">Personal data</td>
+                <td><strong>None.</strong> All 16 fields are product details or aggregate scores &mdash; no names,
+                  emails, account IDs or locations.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure">
+          <img src="deliverables/01_Problem_Definition/04_Schema_Diagram.png"
+            alt="Relational schema diagram for video_games.db showing platforms, genres, publishers, games, sales and reviews tables and their primary and foreign key relationships"
+            width="2480" height="1660" loading="lazy">
+          <figcaption>Figure 1. The database schema from Part 3 &mdash; six tables in third normal form plus the
+            <code>vw_game_profile</code> view.</figcaption>
+        </figure>
+      </section>
+
+      <!-- ============================== PART 2 ============================== -->
+      <section id="part-2" class="part">
+        <p class="part-label"><span class="pill">Part 2</span> Modules 3, 4 &amp; 5</p>
+        <h2>Excel Cleaning &amp; Transformation</h2>
+        <p class="blurb">I cleaned the raw file in Excel and wrote down every change as I went, so the path from the
+          original CSV to the final table can be followed. The cleaned data has 16,717 rows, eight calculated columns,
+          descriptive statistics and two charts.</p>
+
+        <h3>Cleaning at a glance</h3>
+        <div class="stat-row">
+          <div class="stat"><b>16,719 &rarr; 16,717</b><span>rows after removing 2 unusable blanks (no Name or
+              Genre)</span></div>
+          <div class="stat"><b>31</b><span>cells trimmed of extra leading or trailing spaces</span></div>
+          <div class="stat"><b>2,694</b><span>placeholder values (<code>N/A</code>, <code>tbd</code>) turned into
+              blanks, not zeros</span></div>
+          <div class="stat"><b>14</b><span>rows flagged rather than deleted: 8 rounding, 2 duplicate pair, 4 after the
+              cut-off</span></div>
+        </div>
+        <div class="callout">
+          <strong>A few decisions that shaped the rest of the project.</strong>
+          Missing scores stay blank instead of being filled with zeros, so averages only use games that actually have a
+          score. Missing categories get clear labels (&lsquo;Unknown Publisher&rsquo;, &lsquo;Unknown Developer&rsquo;,
+          &lsquo;Unrated&rsquo;) so every row can still be joined. Rows I wasn&rsquo;t sure about were kept and flagged
+          rather than deleted: the Madden NFL 13 duplicate pair (same PS3 / 2012 record, 2.56M and 0.01M), 8 rows where
+          the regions add up to 0.02M less than Global_Sales, and 4 rows dated 2017 or 2020 that fall after the snapshot
+          date and stay out of the year trends.
+        </div>
+
+        <details class="more">
+          <summary>The eight calculated columns and their formulas</summary>
+          <div class="table-wrap">
+            <table class="data-table wide">
+              <thead>
+                <tr>
+                  <th>Column (cell)</th>
+                  <th>Formula in row 2</th>
+                  <th>What it does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="key">Platform_Family (D)</td>
+                  <td><code>=XLOOKUP($C2,<wbr>Lookups!$A$2:$A$32,<wbr>Lookups!$B$2:$B$32,<wbr>"Other / Retro")</code>
+                  </td>
+                  <td>XLOOKUP &mdash; maps 31 platform codes to 7 families</td>
+                </tr>
+                <tr>
+                  <td class="key">Release_Date (F)</td>
+                  <td><code>=IF(ISNUMBER($E2),<wbr>DATE($E2,<wbr>12,<wbr>31),<wbr>"")</code></td>
+                  <td>IF + DATE &mdash; 31 Dec placeholder date for age maths</td>
+                </tr>
+                <tr>
+                  <td class="key">Sales_Tier (T)</td>
+                  <td>
+                    <code>=IF($O2="",<wbr>"Unknown",<wbr>IF($O2&gt;=10,<wbr>"Blockbuster",<wbr>IF($O2&gt;=1,<wbr>"Major",<wbr>IF($O2&gt;=0.1,<wbr>"Modest",<wbr>"Niche"))))</code>
+                  </td>
+                  <td>Nested IF &mdash; Blockbuster &ge;10M, Major &ge;1M, Modest &ge;0.1M, Niche</td>
+                </tr>
+                <tr>
+                  <td class="key">Critic_User_Gap (U)</td>
+                  <td><code>=IF(OR($P2="",<wbr>$R2=""),<wbr>"",<wbr>ROUND($P2/10-$R2,<wbr>2))</code></td>
+                  <td>IF + ROUND &mdash; critic score on a 10-point scale minus user score</td>
+                </tr>
+                <tr>
+                  <td class="key">JP_Share_Pct (V)</td>
+                  <td><code>=IF($O2=0,<wbr>"",<wbr>TEXT($M2/$O2,<wbr>"0.0%"))</code></td>
+                  <td>TEXT &mdash; Japan&rsquo;s share of a title&rsquo;s global sales, zero-guarded</td>
+                </tr>
+                <tr>
+                  <td class="key">Years_Since_Release (W)</td>
+                  <td><code>=IF($F2="",<wbr>"",<wbr>DATEDIF($F2,<wbr>TODAY(),<wbr>"Y"))</code></td>
+                  <td>DATEDIF &mdash; age in whole years at Today()</td>
+                </tr>
+                <tr>
+                  <td class="key">Review_Status (X)</td>
+                  <td>
+                    <code>=IF($P2="",<wbr>"Unscored",<wbr>IF($P2&gt;=75,<wbr>"Generally Positive",<wbr>IF($P2&gt;=50,<wbr>"Mixed",<wbr>"Generally Negative")))</code>
+                  </td>
+                  <td>Nested IF &mdash; reception band; unscored labelled explicitly</td>
+                </tr>
+                <tr>
+                  <td class="key">Sales_Check (Y)</td>
+                  <td><code>=IF(ABS($O2-SUM($K2:$N2))&gt;=0.02,<wbr>"Check: sum differs",<wbr>"OK")</code></td>
+                  <td>IF + ABS + SUM &mdash; checks Global against NA+EU+JP+Other</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <h3>Descriptive statistics</h3>
+        <div class="table-wrap">
+          <table class="data-table wide">
+            <thead>
+              <tr>
+                <th>Variable</th>
+                <th class="num">n</th>
+                <th class="num">Missing</th>
+                <th class="num">Mean</th>
+                <th class="num">Median</th>
+                <th class="num">Std dev</th>
+                <th class="num">Min</th>
+                <th class="num">Max</th>
+                <th class="num">Skew</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="key">Global_Sales (M units)</td>
+                <td class="num">16,717</td>
+                <td class="num">0</td>
+                <td class="num">0.53</td>
+                <td class="num">0.17</td>
+                <td class="num">1.55</td>
+                <td class="num">0.01</td>
+                <td class="num">82.53</td>
+                <td class="num">17.38</td>
+              </tr>
+              <tr>
+                <td class="key">Critic_Score (0&ndash;100)</td>
+                <td class="num">8,137</td>
+                <td class="num">8,580 (51.3%)</td>
+                <td class="num">69.0</td>
+                <td class="num">71.0</td>
+                <td class="num">13.94</td>
+                <td class="num">13</td>
+                <td class="num">98</td>
+                <td class="num">&minus;0.61</td>
+              </tr>
+              <tr>
+                <td class="key">User_Score (0&ndash;10)</td>
+                <td class="num">7,590</td>
+                <td class="num">9,127 (54.6%)</td>
+                <td class="num">7.13</td>
+                <td class="num">7.50</td>
+                <td class="num">1.50</td>
+                <td class="num">0.0</td>
+                <td class="num">9.7</td>
+                <td class="num">&minus;1.26</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Outliers were kept.</strong>
+          Global_Sales is heavily right-skewed (mean 0.53M against a median of 0.17M). Using the IQR rule, 1,891 titles
+          (11.3%) sit above 1.085M and make up 61.9% of all sales. Those are real hits like Wii Sports (82.53M), so I
+          report the median beside the mean instead of deleting them.
+        </div>
+
+        <div class="fig-row">
+          <figure class="figure">
+            <img src="deliverables/02_Excel_Cleaning/charts/sales_by_genre.png"
+              alt="Horizontal bar chart of total global retail sales by genre, led by Action, Sports and Shooter"
+              width="2000" height="1200" loading="lazy">
+            <figcaption>Figure 2. Global retail sales by genre. Action, Sports and Shooter together make up 46.3% of
+              units.</figcaption>
+          </figure>
+          <figure class="figure">
+            <img src="deliverables/02_Excel_Cleaning/charts/sales_by_year.png"
+              alt="Line chart of global retail sales by release year from 1980 to 2016 showing a peak of 671.8 million units in 2008"
+              width="2000" height="1120" loading="lazy">
+            <figcaption>Figure 3. Global retail sales by release year: a peak of 671.8M in 2008, then a fall to 130.1M
+              in the partial 2016 snapshot.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============================== PART 3 ============================== -->
+      <section id="part-3" class="part">
+        <p class="part-label"><span class="pill">Part 3</span> Modules 6 &amp; 7</p>
+        <h2>Relational SQL Execution</h2>
+        <p class="blurb">Next I turned the cleaned CSV into a SQLite database: six tables in third normal form plus one
+          convenience view. I then wrote ten queries to answer the four questions from Part 1.</p>
+
+        <h3>Schema: six tables and one view</h3>
+        <div class="table-wrap">
+          <table class="data-table wide">
+            <thead>
+              <tr>
+                <th>Table / view</th>
+                <th class="num">Rows</th>
+                <th>Primary key</th>
+                <th>Foreign keys</th>
+                <th>What it stores</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="key">platforms</td>
+                <td class="num">31</td>
+                <td><code>platform_id</code></td>
+                <td>&mdash;</td>
+                <td>Platform code (UNIQUE) and family (7 families)</td>
+              </tr>
+              <tr>
+                <td class="key">genres</td>
+                <td class="num">12</td>
+                <td><code>genre_id</code></td>
+                <td>&mdash;</td>
+                <td>Genre name (UNIQUE)</td>
+              </tr>
+              <tr>
+                <td class="key">publishers</td>
+                <td class="num">581</td>
+                <td><code>publisher_id</code></td>
+                <td>&mdash;</td>
+                <td>580 named publishers + &lsquo;Unknown Publisher&rsquo;</td>
+              </tr>
+              <tr>
+                <td class="key">games</td>
+                <td class="num">16,717</td>
+                <td><code>game_id</code> (TEXT)</td>
+                <td><code>platform_id</code>, <code>genre_id</code>, <code>publisher_id</code></td>
+                <td>One row per cleaned release: name, year, rating, sales tier, review status</td>
+              </tr>
+              <tr>
+                <td class="key">sales</td>
+                <td class="num">16,717</td>
+                <td><code>game_id</code> (PK, FK)</td>
+                <td><code>game_id</code> &rarr; games (1:1)</td>
+                <td>NA, EU, JP, Other and Global sales in millions, all CHECK &ge; 0</td>
+              </tr>
+              <tr>
+                <td class="key">reviews</td>
+                <td class="num">16,717</td>
+                <td><code>game_id</code> (PK, FK)</td>
+                <td><code>game_id</code> &rarr; games (1:1)</td>
+                <td>Critic and user scores with review counts, all nullable</td>
+              </tr>
+              <tr>
+                <td class="key">vw_game_profile</td>
+                <td class="num">view</td>
+                <td>&mdash;</td>
+                <td>joins all six tables</td>
+                <td>Flat profile for quick SELECTs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>Checking the database.</strong>
+          The lookup tables hold only keys and names and the fact tables hold the measures, so the design is in 3NF.
+          <code>PRAGMA foreign_key_check</code> returns 0 violations, row counts match the cleaned CSV (16,717 in games,
+          sales and reviews), and missing scores and years are stored as NULL rather than 0 or an empty string.
+        </div>
+
+        <h3>The ten queries</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>What it answers</th>
+                <th>SQL used</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="key">Q1</td>
+                <td>Top 10 best-selling games with platform, year, genre and both scores</td>
+                <td>SELECT, WHERE, ORDER BY, LIMIT, 4-table JOIN</td>
+              </tr>
+              <tr>
+                <td class="key">Q2</td>
+                <td>Regional market split: units and share of global sales per region</td>
+                <td>SUM, ROUND, calculated share</td>
+              </tr>
+              <tr>
+                <td class="key">Q3</td>
+                <td>Genre performance for genres with at least 500 releases</td>
+                <td>GROUP BY + HAVING, SUM(CASE), LEFT JOIN</td>
+              </tr>
+              <tr>
+                <td class="key">Q4</td>
+                <td>Top publishers by sales (over 100M units) and market share</td>
+                <td>GROUP BY + HAVING, subquery, LEFT JOIN</td>
+              </tr>
+              <tr>
+                <td class="key">Q5</td>
+                <td>Platform family sales by region and Japan&rsquo;s share of each family</td>
+                <td>3-table JOIN, GROUP BY, share calculation</td>
+              </tr>
+              <tr>
+                <td class="key">Q6</td>
+                <td>Critic vs user reception across the four sales tiers</td>
+                <td>GROUP BY + HAVING, conditional aggregates</td>
+              </tr>
+              <tr>
+                <td class="key">Q7</td>
+                <td>Annual sales trend 2000&ndash;2016 with year-over-year change</td>
+                <td>CTE, window function LAG()</td>
+              </tr>
+              <tr>
+                <td class="key">Q8</td>
+                <td>Critically acclaimed (85+) but low-selling (under 0.5M) games</td>
+                <td>6-table JOIN, WHERE filters, ORDER BY, LIMIT</td>
+              </tr>
+              <tr>
+                <td class="key">Q9</td>
+                <td>Top two genres in every platform family</td>
+                <td>CTE, window function RANK() OVER (PARTITION BY &hellip;)</td>
+              </tr>
+              <tr>
+                <td class="key">Q10</td>
+                <td>Missing scores and years by platform family</td>
+                <td>LEFT JOIN, SUM(CASE), percentage</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="code-card">
+          <div class="code-head"><span>Q3 &mdash; genre performance</span><span>GROUP BY &middot; HAVING &middot; LEFT
+              JOIN &middot; SUM(CASE)</span></div>
+          <pre class="code-block"><code>SELECT gn.genre_name,
+       COUNT(*)                                  AS games,
+       ROUND(SUM(s.global_sales), 1)             AS total_sales_m,
+       ROUND(AVG(s.global_sales), 2)             AS avg_sales_m,
+       COUNT(r.critic_score)                     AS scored_games,
+       ROUND(AVG(r.critic_score), 1)             AS avg_critic_score,
+       ROUND(SUM(CASE WHEN r.critic_score IS NULL THEN 1 ELSE 0 END) * 100.0
+             / COUNT(*), 1)                      AS pct_without_critic
+FROM games g
+JOIN genres gn ON gn.genre_id = g.genre_id
+JOIN sales  s  ON s.game_id   = g.game_id
+LEFT JOIN reviews r ON r.game_id = g.game_id
+GROUP BY gn.genre_id, gn.genre_name
+HAVING COUNT(*) &gt;= 500
+ORDER BY total_sales_m DESC;</code></pre>
+        </div>
+        <p class="blurb" style="margin-top: 10px;">All 12 genres pass the 500-release threshold. Action leads on total
+          sales (1,745.30M, 19.6% of the market), while Platform has the highest average among the larger genres (0.93M
+          per game). Coverage varies a lot too: 28.6% of Shooter titles have no critic score, compared with 75.2% of
+          Adventure titles.</p>
+
+        <h3 id="sql-emulator">SQL emulator</h3>
+        <p class="blurb">Run your own queries against an in-browser copy of <code>video_games.db</code>. Everything
+          happens locally in this page and nothing is sent anywhere.</p>
+        <details class="more sql-details">
+          <summary>Open the SQL emulator</summary>
+          <div class="sql-lab">
+            <div class="sql-toolbar">
+              <label class="sql-label" for="sql-examples">Example</label>
+              <select id="sql-examples" class="sql-select">
+                <option value="">Choose a query&hellip;</option>
+              </select>
+              <button type="button" id="sql-run" class="sql-btn primary" disabled>Run query</button>
+              <button type="button" id="sql-reset" class="sql-btn" disabled>Reset database</button>
+              <span class="sql-hint">Ctrl + Enter to run</span>
+            </div>
+            <p class="sql-tables">Tables: <code>platforms</code>, <code>genres</code>, <code>publishers</code>,
+              <code>games</code>, <code>sales</code>, <code>reviews</code> and the view <code>vw_game_profile</code>.</p>
+            <textarea id="sql-editor" class="sql-editor" spellcheck="false" autocapitalize="off" autocomplete="off"
+              autocorrect="off" aria-label="SQL query editor" rows="6"></textarea>
+            <div id="sql-status" class="sql-status">SQL engine loads when this section is opened.</div>
+            <div id="sql-results" class="sql-results" aria-live="polite"></div>
+          </div>
+        </details>
+
+        <h3>Query result screenshots</h3>
+        <p class="blurb">Each screenshot shows the SQL for one query and the result table it returned from
+          <code>video_games.db</code>. Click any image to open it at full size.</p>
+        <div class="shot-grid">
+          <figure class="figure">
+            <a href="deliverables/03_SQL/query_screenshots/q01_top_10_best_selling_games.png" target="_blank" rel="noopener"
+              title="Open the full-resolution screenshot">
+              <img src="deliverables/03_SQL/query_screenshots/q01_top_10_best_selling_games.png"
+                alt="SQL query and result table for Q1 - Top 10 best-selling games"
+                width="2370" height="1762" loading="lazy">
+            </a>
+            <figcaption>Q1 &middot; Top 10 best-selling games.</figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="deliverables/03_SQL/query_screenshots/q02_regional_market_split.png" target="_blank" rel="noopener"
+              title="Open the full-resolution screenshot">
+              <img src="deliverables/03_SQL/query_screenshots/q02_regional_market_split.png"
+                alt="SQL query and result table for Q2 - Regional market split"
+                width="2370" height="984" loading="lazy">
+            </a>
+            <figcaption>Q2 &middot; Regional market split.</figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="deliverables/03_SQL/query_screenshots/q03_genre_performance_group_by_having.png" target="_blank" rel="noopener"
+              title="Open the full-resolution screenshot">
+              <img src="deliverables/03_SQL/query_screenshots/q03_genre_performance_group_by_having.png"
+                alt="SQL query and result table for Q3 - Genre performance"
+                width="2370" height="1892" loading="lazy">
+            </a>
+            <figcaption>Q3 &middot; Genre performance.</figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="deliverables/03_SQL/query_screenshots/q04_top_publishers_by_sales_and_market_share.png" target="_blank" rel="noopener"
+              title="Open the full-resolution screenshot">
+              <img src="deliverables/03_SQL/query_screenshots/q04_top_publishers_by_sales_and_market_share.png"
+                alt="SQL query and result table for Q4 - Top publishers by sales and market share"
+                width="2370" height="1802" loading="lazy">
+            </a>
+            <figcaption>Q4 &middot; Top publishers by sales and market share.</figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="deliverables/03_SQL/query_screenshots/q05_platform_family_sales_by_region.png" target="_blank" rel="noopener"
+              title="Open the full-resolution screenshot">
+              <img src="deliverables/03_SQL/query_screenshots/q05_platform_family_sales_by_region.png"
+                alt="SQL query and result table for Q5 - Platform family sales by region"
+                width="2370" height="1490" loading="lazy">
+            </a>
+            <figcaption>Q5 &middot; Platform family sales by region.</figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="deliverables/03_SQL/query_screenshots/q06_critic_vs_user_reception_by_sales_tier.png" target="_blank" rel="noopener"
+              title="Open the full-resolution screenshot">
+              <img src="deliverables/03_SQL/query_screenshots/q06_critic_vs_user_reception_by_sales_tier.png"
+                alt="SQL query and result table for Q6 - Critic vs user reception by sales tier"
+                width="2370" height="1296" loading="lazy">
+            </a>
+            <figcaption>Q6 &middot; Critic vs user reception by sales tier.</figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="deliverables/03_SQL/query_screenshots/q07_annual_sales_trend_2000_2016_with_year_over_year_change.png" target="_blank" rel="noopener"
+              title="Open the full-resolution screenshot">
+              <img src="deliverables/03_SQL/query_screenshots/q07_annual_sales_trend_2000_2016_with_year_over_year_change.png"
+                alt="SQL query and result table for Q7 - Annual sales trend 2000-2016"
+                width="2370" height="2218" loading="lazy">
+            </a>
+            <figcaption>Q7 &middot; Annual sales trend 2000&ndash;2016.</figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="deliverables/03_SQL/query_screenshots/q08_critically_acclaimed_but_low_selling_games.png" target="_blank" rel="noopener"
+              title="Open the full-resolution screenshot">
+              <img src="deliverables/03_SQL/query_screenshots/q08_critically_acclaimed_but_low_selling_games.png"
+                alt="SQL query and result table for Q8 - Critically acclaimed but low-selling games"
+                width="2370" height="2242" loading="lazy">
+            </a>
+            <figcaption>Q8 &middot; Critically acclaimed but low-selling games.</figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="deliverables/03_SQL/query_screenshots/q09_top_two_genres_in_every_platform_family.png" target="_blank" rel="noopener"
+              title="Open the full-resolution screenshot">
+              <img src="deliverables/03_SQL/query_screenshots/q09_top_two_genres_in_every_platform_family.png"
+                alt="SQL query and result table for Q9 - Top two genres in every platform family"
+                width="2370" height="2216" loading="lazy">
+            </a>
+            <figcaption>Q9 &middot; Top two genres in every platform family.</figcaption>
+          </figure>
+          <figure class="figure">
+            <a href="deliverables/03_SQL/query_screenshots/q10_sql_data_quality_audit_missing_scores_by_platform_family.png" target="_blank" rel="noopener"
+              title="Open the full-resolution screenshot">
+              <img src="deliverables/03_SQL/query_screenshots/q10_sql_data_quality_audit_missing_scores_by_platform_family.png"
+                alt="SQL query and result table for Q10 - Missing scores by platform family"
+                width="2370" height="1452" loading="lazy">
+            </a>
+            <figcaption>Q10 &middot; Missing scores by platform family.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============================== PART 4 ============================== -->
+      <section id="part-4" class="part">
+        <p class="part-label"><span class="pill">Part 4</span> Modules 8 &amp; 10</p>
+        <h2>Dashboard &amp; Executive Storytelling</h2>
+        <p class="blurb">I coded the dashboard myself as a single HTML file, building the layout, charts and filters
+          with HTML, CSS and JavaScript, so it opens offline in any browser with no install. It has five chart types
+          and five filters.</p>
+
+        <ul class="notes">
+          <li><strong>Requirements met.</strong> I coded the dashboard myself in HTML, CSS and JavaScript, with five
+            chart types (line, donut, bar, scatter, stacked bar) and five filters (genre, platform family, year from,
+            year to, sales measure) that update every chart and KPI together.</li>
+          <li><strong>Evidence.</strong> The dashboard is <a href="deliverables/04_Dashboard/dashboard.html"
+              target="_blank" rel="noopener">dashboard.html</a>, with a full-resolution screenshot below.</li>
+        </ul>
+
+        <figure class="figure narrow">
+          <a href="deliverables/04_Dashboard/dashboard_screenshot.png" target="_blank" rel="noopener"
+            title="Open the full-resolution screenshot">
+            <img src="deliverables/04_Dashboard/dashboard_screenshot.png"
+              alt="Screenshot of the interactive video game sales dashboard showing KPI cards, a sales-by-year line chart with the 2008 peak, a regional sales donut, top 10 games and genre bars, a critic score versus sales scatter plot, platform family stacked bars and top publishers"
+              width="2880" height="4320" loading="lazy">
+          </a>
+          <figcaption>Figure 4. The dashboard at default settings (all genres and families, 1980&ndash;2016). Click for
+            the full-resolution screenshot, or open <a href="deliverables/04_Dashboard/dashboard.html" target="_blank"
+              rel="noopener">dashboard.html</a> to use the filters live.</figcaption>
+        </figure>
+
+        <h3>What I found</h3>
+        <div class="finding-grid">
+          <div class="finding">
+            <span class="f-num">1</span>
+            <div>
+              <h4>Most of the market goes to a small number of hits and publishers</h4>
+              <p>The top 11.3% of games by sales (1,891 titles) account for 61.9% of all units sold. Nintendo alone
+                takes 20.1% of global sales, and the top ten publishers take 70.2%. The typical game sells just 0.17M,
+                which is why the median says more about a normal release than the mean.</p>
+            </div>
+          </div>
+          <div class="finding">
+            <span class="f-num">2</span>
+            <div>
+              <h4>Retail sales peaked in 2008 and then fell &mdash; with a caveat</h4>
+              <p>Sales reached 671.8M in 2008 and dropped to 130.1M by 2016, an 81% fall. Two things matter before
+                calling that a market decline: 2016 is only a partial year (the data stops on 22 December), and digital,
+                mobile and free-to-play sales aren&rsquo;t in the dataset at all.</p>
+            </div>
+          </div>
+          <div class="finding">
+            <span class="f-num">3</span>
+            <div>
+              <h4>Review scores barely predict sales, and coverage is uneven</h4>
+              <p>Critic score correlates with sales at only r = 0.245 (r = 0.395 on a log scale), and user score is
+                weaker still (r = 0.088). Only 48.7% of games have a critic score, yet those games hold 62.9% of sales,
+                and 95.1% of 1980&ndash;1999 releases have none. A score says something about quality, not how well a
+                game will sell.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>Recommendations</h3>
+        <ol class="rec-list">
+          <li><strong>Back proven genre and platform combinations, but plan for a hit-driven market.</strong> A small
+            number of releases bring in most of the revenue, so spreading spend evenly doesn&rsquo;t match how sales
+            actually work.</li>
+          <li><strong>Use review scores as one input, not a forecast.</strong> Combine them with genre, platform, timing
+            and region, and treat unscored games as their own group instead of assuming they are weak.</li>
+          <li><strong>Don&rsquo;t read the drop after 2008 as the whole industry shrinking</strong> without digital
+            sales data, and always report how many games a score average is based on.</li>
+        </ol>
+      </section>
+
+      <!-- ============================== PART 5 ============================== -->
+      <section id="part-5" class="part">
+        <p class="part-label"><span class="pill">Part 5</span> Module 9</p>
+        <h2>Data Ethics &amp; Bias Audit</h2>
+        <p class="blurb">Finally, I took a step back and looked at what this data can and cannot tell us: who is missing
+          from it, how it was collected and how the results could be misread.</p>
+
+        <h3>Critical reflection</h3>
+        <blockquote class="reflection">
+          Going through this project made it clear that the dataset is not a neutral picture of the video game industry.
+          It only covers boxed retail releases up to 22 December 2016, so digital downloads, mobile games, free-to-play
+          titles and most indie releases are simply absent, and whole regions are lumped together as
+          &lsquo;Other&rsquo;. Review coverage is uneven too: 51.3% of games have no critic score and 54.6% have no user
+          score, rising to 95.1% for games from 1980&ndash;1999, and games that do have scores tend to be bigger
+          sellers. That means an &lsquo;average score&rsquo; describes a smaller, mostly modern group rather than every
+          game. The sales figures are third-party estimates in units, not audited revenue, and bundles like Wii Sports
+          inflate unit totals. So I tried not to over-claim: the weak link between critic scores and sales (r = 0.245)
+          doesn&rsquo;t mean reviews don&rsquo;t matter, and the decline after 2008 can&rsquo;t be called an
+          industry-wide fall when digital sales are missing. The most important choices I made were to leave missing
+          scores blank instead of zero, report sample sizes next to every average, and treat these gaps as part of the
+          findings.
+        </blockquote>
+
+        <h3>Missing review scores by era</h3>
+        <div class="table-wrap">
+          <table class="data-table wide">
+            <thead>
+              <tr>
+                <th>Release era</th>
+                <th class="num">Games</th>
+                <th class="num">Missing critic</th>
+                <th class="num">Missing critic %</th>
+                <th class="num">Missing user</th>
+                <th class="num">Missing user %</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="key">1980&ndash;1999</td>
+                <td class="num">1,974</td>
+                <td class="num">1,878</td>
+                <td class="num">95.1%</td>
+                <td class="num">1,882</td>
+                <td class="num">95.3%</td>
+              </tr>
+              <tr>
+                <td class="key">2000&ndash;2005</td>
+                <td class="num">4,137</td>
+                <td class="num">1,240</td>
+                <td class="num">30.0%</td>
+                <td class="num">1,721</td>
+                <td class="num">41.6%</td>
+              </tr>
+              <tr>
+                <td class="key">2006&ndash;2010</td>
+                <td class="num">6,311</td>
+                <td class="num">3,133</td>
+                <td class="num">49.6%</td>
+                <td class="num">3,388</td>
+                <td class="num">53.7%</td>
+              </tr>
+              <tr>
+                <td class="key">2011&ndash;2016</td>
+                <td class="num">4,022</td>
+                <td class="num">2,210</td>
+                <td class="num">54.9%</td>
+                <td class="num">1,990</td>
+                <td class="num">49.5%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="notes">
+          <li><strong>Missing populations.</strong> Digital-only, mobile, free-to-play and most indie games aren&rsquo;t
+            in the data, and Latin America, most of Asia-Pacific, Africa and the Middle East are folded into
+            &lsquo;Other&rsquo; (8.9% of units).</li>
+          <li><strong>How it was collected.</strong> Sales are VGChartz estimates in units, not audited revenue; bundles
+            like Wii Sports and Wii Play inflate totals; user scores come from a small number of self-selected raters
+            (median 24 per game).</li>
+          <li><strong>Snapshot boundary.</strong> The data stops on 22 December 2016, so 2016 is incomplete, and four
+            rows dated 2017 or 2020 are flagged and left out of trends. Older years also lean towards well-known hits.
+          </li>
+        </ul>
+
+        <h3>Where the findings could be misread</h3>
+        <div class="table-wrap">
+          <table class="data-table risks">
+            <thead>
+              <tr>
+                <th>Misinterpretation risk</th>
+                <th>How I guarded against it</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="key">&lsquo;High critic scores cause high sales&rsquo;</td>
+                <td>The link is weak (r = 0.245 raw, 0.395 on a log scale) and other factors like franchise, marketing
+                  and platform could be doing the work, so I keep description separate from causal claims.</td>
+              </tr>
+              <tr>
+                <td class="key">Missing scores treated as zero or dropped</td>
+                <td>51.3% of games lack a critic score and 54.6% a user score. Scores stay NULL and are left out of
+                  averages pairwise; dropping them would remove 8,580 games, and filling with 0 would be wrong.</td>
+              </tr>
+              <tr>
+                <td class="key">&lsquo;The industry is shrinking after 2008&rsquo;</td>
+                <td>2016 is a partial snapshot and digital and mobile sales are excluded, so the trend is reported as a
+                  fall in retail units with both caveats stated beside it.</td>
+              </tr>
+              <tr>
+                <td class="key">&lsquo;Average critic = 69&rsquo; describes all games</td>
+                <td>It only describes the 8,137 scored titles, which skew towards larger, more recent releases. Every
+                  score average on this page and in the dashboard reports its sample size.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>University of the Commonwealth Caribbean &middot; School of Mathematics, Science and Technology</p>
+      <p>Department of Information Technology &middot; ITT117 Introduction to Data Science and Programming</p>
+      <p class="foot-note">The whole project can be rebuilt from the raw file with
+        <code>python scripts/run_all.py</code>.</p>
+    </div>
+  </footer>
+  <script src="assets/vendor/sqljs/sql-wasm.js"></script>
+  <script src="assets/js/sql-data.js"></script>
+  <script src="assets/js/sql-emulator.js"></script>
+</body>
+
+</html>
